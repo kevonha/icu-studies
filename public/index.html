@@ -117,29 +117,55 @@ nav a[aria-current=page]{background:#1d2a32;color:#fff;box-shadow:inset 0 -3px 0
 .knobs{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important}
 @media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.knobs{grid-template-columns:repeat(3,minmax(0,1fr))}.abg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.cmpt{font-size:13px}.cmpt th,.cmpt td{padding:6px 4px}.reads{grid-template-columns:repeat(2,minmax(0,1fr))}.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Vent Lab: one-screen layout */
+.vtop{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 0 10px}.vtop h2{margin:0}
+.vbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.vpt{flex:1 1 420px;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:8px 14px;line-height:1.35}.vpt svg{flex:none}
+.monitor .top{align-items:center;padding-bottom:6px}.monitor .cuet{margin:0;white-space:nowrap}
+.hstat{flex:1 1 200px;align-self:center;line-height:1.25}
+#vtab{margin-bottom:14px}#vtab button{flex:1 1 auto;padding:0 10px;font-size:15px;font-weight:600}
+.monitor .abgcap{margin:8px 4px 0}
+@media(min-width:1100px){
+[data-view=vent]>.wrap{max-width:1560px}
+[data-view=vent] .seg button,.holds button{min-height:38px;padding:0 13px;font-size:15px}
+.vtop{padding:10px 0 8px}.vtop h2{font-size:26px}.vbar{margin-bottom:10px;flex-wrap:nowrap}.vbar .seg{flex:none}
+.vpt{padding:6px 14px;font-size:15px}
+.vgrid{gap:14px;align-items:start;padding-bottom:20px}
+.vscr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px}
+#wave{height:clamp(246px,calc(100vh - 540px),440px)}
+.reads{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.rd{padding:5px 8px;display:flex;flex-direction:column;justify-content:center}.rd span{line-height:1.25}.rd b{font-size:21px;line-height:1.15}.rd small{line-height:1.2}
+.knobs{gap:6px;margin-top:8px}.knob{padding:6px 4px 8px}.knob b{font-size:20px;line-height:1.2;margin:0 0 4px}.knob button{min-height:36px}
+.abg{margin-top:8px;padding:6px}.abg span,.abg b{line-height:1.3}.abgcap{line-height:1.35}
+.side{gap:12px}.side .card{padding:14px 16px}.step h3{font-size:19px;margin-top:2px}.step p{margin:8px 0}.opts{gap:6px;margin:8px 0}[data-view=vent] .opts button{padding:7px 12px;font-size:15px;min-height:40px}
+.side .fb{padding:10px 12px;font-size:14.5px;line-height:1.45}#freecard h3{margin-bottom:6px;font-size:17px}
+}
+@media(pointer:coarse){[data-view=vent] .seg button,.holds button,.knob button{min-height:44px!important}}
+@media(min-width:1100px){.cue{padding:5px 12px;font-size:13.5px;line-height:1.35}}
+@media(max-width:1099px){.reads{grid-template-columns:repeat(3,minmax(0,1fr))}.rd{padding:6px 9px}.rd b{font-size:21px;line-height:1.2}.rd small{line-height:1.25}}
+@media(max-width:480px){#wave{height:220px}.vpt svg{display:none}.hstat{flex-basis:100%}}
 </style>
 <section data-view="vent" hidden><div class="wrap">
-<div class="vhead"><div><h2>Vent Lab</h2><p class="muted" style="margin:0">Assist-control ventilation in volume, pressure or adaptive modes. Settings take effect on the next breath.</p></div>
-<div class="seg" id="vcase"><button data-c="ards">ARDS</button><button data-c="asthma">Asthma</button><button data-c="copd">COPD</button><button data-c="dka">DKA</button><button data-c="hpa">Peak Pressure Alarm</button><button data-c="obese">Obesity</button><button data-c="async">Asynchrony</button><button data-c="modes">PC vs PRVC</button></div></div>
-<div class="vmodes"><div class="seg" id="vmsel"><button data-m="vc">VC-AC</button><button data-m="pc">PC-AC</button><button data-m="prvc">PRVC / APV</button></div><span class="small muted" id="vmnote">Switching keeps the same patient and starts the new mode at equivalent settings.</span></div>
+<div class="vtop"><h2>Vent Lab</h2><div class="seg" id="vcase"><button data-c="ards">ARDS</button><button data-c="asthma">Asthma</button><button data-c="copd">COPD</button><button data-c="dka">DKA</button><button data-c="hpa">Peak Pressure Alarm</button><button data-c="obese">Obesity</button><button data-c="async">Asynchrony</button><button data-c="modes">PC vs PRVC</button></div></div>
+<div class="vbar"><div class="vpt"><svg width="40" height="40" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--soft)"/><path d="M28 10v14M28 24l-9 8v8M28 24l9 8v8" stroke="var(--teal)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/><ellipse cx="39" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg><div><b class="small muted">Your Patient</b><div id="ptxt"></div></div></div>
+<div class="seg" id="vmsel"><button data-m="vc">VC-AC</button><button data-m="pc">PC-AC</button><button data-m="prvc">PRVC / APV</button></div></div>
 <div class="vgrid">
 <div class="monitor">
-<div class="top"><span id="vmode">VC · A/C</span><span id="vcasename"></span></div>
-<canvas id="wave" aria-label="Live ventilator waveforms: pressure, flow and volume"></canvas>
-<div class="reads" id="reads"></div>
-<div class="cue" id="cue" hidden></div><label class="cuet"><input type="checkbox" id="cues" checked> Teaching cues</label>
+<div class="top"><span><span id="vmode">VC · A/C</span> · <span id="vcasename"></span></span><label class="cuet"><input type="checkbox" id="cues" checked> Teaching cues</label></div>
+<div class="vscr"><canvas id="wave" aria-label="Live ventilator waveforms: pressure, flow and volume"></canvas>
+<div class="reads" id="reads"></div></div>
+<div class="cue" id="cue" hidden></div>
 <div class="holds"><button id="ihold">Inspiratory Hold</button><button id="ehold">Expiratory Hold</button><button id="vreset">Reset Case</button><div class="hstat" id="hstat" role="status"></div></div>
 <div class="knobs" id="knobs"></div>
-<p class="abgcap">Blood gas at these settings, steady state. Arrows show the change since your last adjustment.</p>
 <div class="abg" id="abg"></div>
+<p class="abgcap">Settings take effect on the next breath. Blood gas at these settings, steady state. Arrows show the change since your last adjustment.</p>
 </div>
 <div class="side">
-<div class="card pt"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--soft)"/><path d="M28 10v14M28 24l-9 8v8M28 24l9 8v8" stroke="var(--teal)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/><ellipse cx="39" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg><div><div class="kicker muted small" style="font-weight:600">Your Patient</div><div id="ptxt"></div></div></div>
+<div class="card" id="vtabs"><div class="seg" id="vtab"><button data-t="step" aria-pressed="true">Case Steps</button><button data-t="cmpcard" aria-pressed="false">Compare Modes</button><button data-t="modecard" aria-pressed="false">About This Mode</button></div>
+<div class="step" id="step"></div>
+<div id="cmpcard" hidden><h3>Same Patient, Three Modes</h3><p class="small muted" style="margin:0 0 8px">Steady state for this patient right now. The other modes are set to match your last adjustment (same tidal volume and inspiratory time); patient events then show how each mode responds.</p><div class="scroll"><table class="cmpt" id="cmpt"></table></div><p class="small muted" style="margin:8px 0 0">Switching keeps the same patient and starts the new mode at equivalent settings.</p></div>
+<div class="mcard" id="modecard" hidden></div></div>
 <div class="card" id="freecard"><h3>Patient Events</h3><div class="seg" id="vev"></div><p class="small muted" id="vpstate" style="margin:8px 0 0"></p></div>
-<div class="card" id="cmpcard"><h3>Same Patient, Three Modes</h3><p class="small muted" style="margin:0 0 8px">Steady state for this patient right now. The other modes are set to match your last adjustment (same tidal volume and inspiratory time); patient events then show how each mode responds.</p><div class="scroll"><table class="cmpt" id="cmpt"></table></div></div>
-
-<div class="card step" id="step"></div>
-<div class="card mcard" id="modecard"></div>
 </div>
 </div>
 <div class="card vsrc-card" style="margin-bottom:36px"><h3>Sources</h3><ul class="small" style="margin:0;padding-left:18px">
@@ -527,7 +553,7 @@ const DEB={copd:['Ineffective efforts are wasted work and a sign of auto-PEEP or
  async:['Ineffective triggering: flow dips without a breath. Fix the threshold load (auto-PEEP) or the trigger.','Double triggering: usually neural inspiration outlasting the ventilator\'s (lengthen inspiration, treat the drive); in deep sedation consider reverse triggering.','Flow starvation: scooped pressure in VC; raise flow or use a pressure mode.','Always look at the drive behind the asynchrony.'],modes:['Pressure control: you set pressure, so a stiffer lung shows up as a falling VT.','PRVC / APV: you set volume, so a stiffer lung shows up as rising inspiratory pressure while VT looks normal.','Match monitoring to the mode: low VT and minute volume alarms in PC; pressure trend, a deliberate upper pressure limit, and low VT and minute volume alarms in PRVC.','High patient effort makes adaptive modes lower their pressure.'],ards:['Plateau, not peak, is the lung-stretch number. Get it with an inspiratory hold after every change in VT or PEEP.','6 mL/kg PBW and plateau ≤ 30 come first; rate takes care of CO₂ until expiratory time runs out.','PEEP recruits and buys down FiO₂, until overdistension raises the plateau and costs oxygenation.','Driving pressure (Pplat − PEEP) is the stretch on the lung that is open.','How much PEEP is debated: ATS 2024 suggests higher over lower PEEP in moderate to severe ARDS (conditional); ESICM 2023 made no recommendation either way. Both recommend against prolonged recruitment maneuvers.','Proning: ATS strongly recommends more than 12 hours a day in severe ARDS (P/F ≤ 100). ESICM 2023 strongly recommends starting earlier, at P/F below 150 despite optimized settings, in sessions of 16 hours or more.','Guidelines differ on neuromuscular blockade: ATS 2024 suggests it in early severe ARDS (within 48 hours, P/F ≤ 100; conditional); ESICM 2023 recommends against routine continuous infusion in moderate to severe ARDS not due to COVID-19.','VV-ECMO for selected severe ARDS is a conditional recommendation in ATS 2024 and a strong one in ESICM 2023 (at an ECMO center). ATS 2024 also suggests corticosteroids (conditional).'],
  asthma:['Large peak-to-plateau gap means resistance; a high plateau means compliance.','Auto-PEEP is invisible on the set PEEP; find it with an expiratory hold or flow that does not reach zero.','Expiratory time is the lever: rate first, then flow and VT.','Tolerate hypercapnia; hyperinflation and hypotension are the threats.']};
 const cv=$('#wave'),cx=cv.getContext('2d');const W={W:0,H:0,cols:[],t:0,b:null,last:0,win:8};
-function sizeWave(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=270*d;cx.setTransform(d,0,0,d,0,0);W.W=Math.floor(r.width);W.H=270;W.cols=new Array(W.W).fill(null)}
+function sizeWave(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0);W.W=Math.floor(r.width);W.H=Math.round(r.height);W.cols=new Array(W.W).fill(null)}
 new ResizeObserver(sizeWave).observe(cv);
 const PAT={inef:{n:'Ineffective Triggering',R:22,C:70,pcrit:6,s:{vt:500,rr:20,peep:0,flow:50,ti:1},eff:{rr:26,amp:7,ti:.9}},
  dbl:{n:'Double Triggering',R:10,C:45,pcrit:0,s:{vt:380,rr:14,peep:5,flow:80,ti:.5},eff:{rr:22,amp:9,ti:1.3}},
@@ -662,7 +688,9 @@ $('#vmsel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===
  if(nm==='pc'){V.s.pinsp=V.eq.pinsp;V.s.ti=V.eq.ti}else{V.s.vt=Math.max(250,Math.min(800,V.eq.vt));if(nm==='prvc')V.s.ti=V.eq.ti}
  W.chg=true;V.mode=nm;V.prv=nm==='prvc'?Math.max(5,Math.round(V.prev.pplat-V.s.peep)):null;V.lastVT=null;V.prvLim=false;V.meas={plat:false,peep:false};syncMode();refresh()};
 $('#vev').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.prev=vm();EVENTS[V.c][+b.dataset.i][1]();W.chg=true;V.meas={plat:false,peep:false};refresh()};
-$('#vcase').onclick=e=>{const b=e.target.closest('button');if(b)loadCase(b.dataset.c)};$('#vreset').onclick=()=>loadCase(V.c);
+const ventTab=t=>document.querySelectorAll('#vtab button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);$('#'+b.dataset.t).hidden=!on});
+$('#vtab').onclick=e=>{const b=e.target.closest('button');if(b)ventTab(b.dataset.t)};
+$('#vcase').onclick=e=>{const b=e.target.closest('button');if(b){ventTab('step');loadCase(b.dataset.c)}};$('#vreset').onclick=()=>{ventTab('step');loadCase(V.c)};
 function nextStep(){$('#step').dataset.k='';V.step++;if(VSTEPS[V.c][V.step].done){const mx=VSTEPS[V.c].filter(s=>s.opts).length;record('vent_'+V.c,V.score,mx)}refresh()}
 function renderStep(m){
  const S=VSTEPS[V.c],st=S[V.step],el=$('#step');if(st.enter&&V.entered!==V.step){V.entered=V.step;st.enter();return refresh()}const dots=`<div class="dots">${S.map((_,i)=>`<i class="${i<=V.step?'on':''}"></i>`).join('')}</div>`;
