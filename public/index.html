@@ -14,6 +14,10 @@ h1,h2,h3{line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px);font
 .num{font-family:"IBM Plex Mono",ui-monospace,monospace}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .btn{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}.muted{color:var(--mute)}.small{font-size:14px}.scroll{overflow-x:auto}[hidden]{display:none!important}
+button.hot,.hold.hot,.hb.held{background:#c8281c!important;color:#fff!important;border-color:#ff9c92!important;box-shadow:0 0 0 3px #ff807799!important;filter:none!important}
+button.hot.wait{animation:hotp .9s ease-in-out infinite alternate}@keyframes hotp{from{box-shadow:0 0 0 2px #ff807766}to{box-shadow:0 0 0 6px #ff8077aa}}
+.knob button:active{background:#c8281c!important;color:#fff!important;border-color:#ff9c92!important}
+.hstat{flex:1 0 100%;min-height:21px;font-size:14px;color:#ffb4ac;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -74,7 +78,7 @@ nav a[aria-current=page]{background:#1d2a32;color:#fff;box-shadow:inset 0 -3px 0
 <div class="body"><span class="meta">Echo Lab · Views, Findings and Shock Cases</span><h3>Is It the Pump, the Tank or the Pipes?</h3><p class="muted small">Move a probe across a 3D chest and watch the ultrasound image change with it. Five core views, findings from tamponade to RV strain, a structure drill and shock cases.</p><a class="btn" href="#echo">Open Echo Lab</a></div></article>
 </div>
 <p class="note">Educational simulation with fictional patients and simplified physiology models. Not for clinical decision-making.</p>
-<p class="muted small" id="lastupd" style="text-align:center;margin:10px 0 0">Last Updated 22 Dec 2026</p>
+<p class="muted small" id="lastupd" style="text-align:center;margin:10px 0 0">Last Updated 23 Dec 2026</p>
 </div>
 </section>
 
@@ -124,7 +128,7 @@ nav a[aria-current=page]{background:#1d2a32;color:#fff;box-shadow:inset 0 -3px 0
 <canvas id="wave" aria-label="Live ventilator waveforms: pressure, flow and volume"></canvas>
 <div class="reads" id="reads"></div>
 <div class="cue" id="cue" hidden></div><label class="cuet"><input type="checkbox" id="cues" checked> Teaching cues</label>
-<div class="holds"><button id="ihold">Inspiratory Hold</button><button id="ehold">Expiratory Hold</button><button id="vreset">Reset Case</button></div>
+<div class="holds"><button id="ihold">Inspiratory Hold</button><button id="ehold">Expiratory Hold</button><button id="vreset">Reset Case</button><div class="hstat" id="hstat" role="status"></div></div>
 <div class="knobs" id="knobs"></div>
 <p class="abgcap">Blood gas at these settings, steady state. Arrows show the change since your last adjustment.</p>
 <div class="abg" id="abg"></div>
@@ -533,11 +537,12 @@ const pesEE=p=>11+.3*p+(V.mod.pab||0);const pesEI=m=>pesEE(V.s.peep)+(m.Vend-m.t
 function curCase(){if(V.c==='async'){const P=PAT[V.pat||'inef'],b=CASES.async;return {...b,R:P.R+V.mod.r,pcrit:P.pcrit,comp:()=>P.C*V.mod.cf,effort:()=>V.mod.eff===0?null:{...P.eff}}}const b=CASES[V.c];return {...b,R:b.R+V.mod.r,comp:p=>b.comp(p)*V.mod.cf}}
 const vm=()=>vmodel(curCase(),{...V.s,rrA:E.starts?Math.max(V.s.rr,rrTot()):V.s.rr},V.mode);
 const E={};
-function resetE(){Object.assign(E,{t:W.t||0,V:null,ph:'exp',bt:0,since:99,mt:0,b:null,effTrig:true,effChk:true,starts:[],ineff:[],dbl:[],scoops:[],lastExp:-9,lastF:0,m1:null,m2:null,m3:null,pm:0,paw:0,f:0,pkLast:null})}
+function resetE(){V.pendI=V.pendE=false;HU.i.on=HU.e.on=0;Object.assign(E,{t:W.t||0,V:null,ph:'exp',bt:0,since:99,mt:0,b:null,effTrig:true,effChk:true,starts:[],ineff:[],dbl:[],scoops:[],lastExp:-9,lastF:0,m1:null,m2:null,m3:null,pm:0,paw:0,f:0,pkLast:null})}
 const effort=()=>{const c=curCase();return c.effort?c.effort():null};
 const pmus=(e,t)=>!e?0:t<e.ti?-e.amp*Math.sin(Math.PI/2*t/e.ti):-e.amp*Math.exp(-(t-e.ti)/.12);
 const recent=(a,w=15)=>a.filter(t=>E.t-(t.t??t)<=w);
 function startBreath(kind){const m=vm();if(E.ph==='exp'&&E.lastF*60<-3)E.m1=E.lastF*60;
+ if(kind==='pt'&&V.pendE&&++HU.e.n>=3){V.pendE=false;HU.e.fail=1}
  if(kind==='pt'&&E.t-E.lastExp<.6){E.dbl.push(E.t);E.m3=true}
  if(V.mode==='prvc'&&V.prv==null)V.prv=10;
  E.b={mode:V.mode,pi:V.mode==='pc'?V.s.pinsp:V.mode==='prvc'?V.prv:0,vt:V.s.vt,F:V.s.flow/60,Ti:m.Ti,del:0,pk:0,scoop:0,pause:V.pendI};V.pendI=false;
@@ -569,7 +574,7 @@ function frame(now){
   const dt=Math.min(.05,(now-(W.last||now))/1000);const t0=W.t,t1=t0+dt;
   const c0=Math.floor((t0%W.win)/W.win*W.W),c1=Math.floor((t1%W.win)/W.win*W.W);
   let n=(c1-c0+W.W)%W.W;for(let i=1;i<=n;i++){const c=(c0+i)%W.W;W.cols[c]=sample(t0+dt*i/n);W.chgc=W.chgc||[];W.chgc[c]=false;if(W.chg){for(let j=1;j<50;j++)W.chgc[(c-j+W.W)%W.W]=false;W.chgc[c]=true;W.chg=false}}
-  if(!n)sample(t1);W.t=t1;draw(c1)}
+  if(!n)sample(t1);W.t=t1;draw(c1);holdUI()}
  W.last=now;requestAnimationFrame(frame)}
 const CH=[{lab:'Paw cmH₂O',col:'#ffd23f',i:0},{lab:'Flow L/min',col:'#3ddc84',i:1},{lab:'Volume mL',col:'#4cc9f0',i:2}];
 function scales(){const m=vm();const ex=(m.Vend||m.trap+m.vt)/m.tau*.06,inf=m.mode==='vc'?m.F*60:m.F*60;const fm=Math.max(40,Math.ceil(Math.max(ex,inf)*1.15/20)*20);
@@ -593,6 +598,17 @@ function draw(cur){
    if(d[4]){const y=Y(d[1]);cx.fillStyle='#ffb020';cx.beginPath();cx.moveTo(c,y-12);cx.lineTo(c-6,y-22);cx.lineTo(c+6,y-22);cx.fill()}
    if(d[6]){cx.fillStyle='#b98cff';cx.fillRect(c-1,y0+20,3,bh-28)}}})
  if(w>560){cx.fillStyle='#7d9098';cx.fillText(W.win+' s sweep · gridlines 1 s',w/2-40,14)}}
+// Hold buttons stay red from the click until the maneuver ends, and for at least 2.5 s
+const HU={i:{on:0,t:0,end:0},e:{on:0,t:0,end:0}};
+function holdUI(){const now=performance.now(),out=[];
+ for(const k of['i','e']){const h=HU[k],ins=k==='i',b=$(ins?'#ihold':'#ehold'),act=E.ph===(ins?'pause':'ehold'),wait=!act&&(ins?V.pendI||(E.ph==='insp'&&!!E.b&&!!E.b.pause):V.pendE);
+  if(h.on){if(act||wait)h.end=0;else if(!h.end)h.end=now;if(h.end&&now>=Math.max(h.t+2500,h.end+(h.fail?4000:1500)))h.on=0}
+  b.classList.toggle('hot',!!h.on);b.classList.toggle('wait',!!h.on&&wait);b.setAttribute('aria-busy',!!(act||wait));
+  if(h.on)out.push((ins?'Inspiratory Hold: ':'Expiratory Hold: ')+(act?'Holding…':wait?(ins?'Waiting for End of Inspiration…':'Waiting for End of Expiration…'):h.fail?'Not Completed, Patient Triggered First':'Complete'))}
+ const t=out.join(' · '),el=$('#hstat');if(el.textContent!==t)el.textContent=t}
+// One-tap action buttons flash red briefly (looked up again because some panels redraw on click)
+document.addEventListener('click',e=>{const b=e.target.closest('#vev button,#vreset,#totop,#ashow,#areset,#asty,#arail,#aconf,#atake,#efind,#esnap');if(!b)return;
+ const q=b.id?'#'+b.id:`#vev button[data-i="${b.dataset.i}"]`;setTimeout(()=>{const n=$(q);if(!n)return;n.classList.add('hot');clearTimeout(n._h);n._h=setTimeout(()=>n.classList.remove('hot'),1200)})});
 requestAnimationFrame(frame);
 function f1(x){return Math.round(x)}
 function refresh(){
@@ -615,7 +631,7 @@ function refresh(){
 $('#knobs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=KN.find(x=>x.k===b.dataset.k);V.prev=vm();
  let v=V.s[k.k]+k.st*+b.dataset.d;if(k.k==='ti')v=Math.round(v*10)/10;if(k.k==='fio2'){v=Math.round(v*100)/100;if(v<.25&&b.dataset.d<0)v=.21;if(V.s.fio2===.21&&b.dataset.d>0)v=.25}
  V.s[k.k]=Math.max(k.min,Math.min(k.max,v));anchor();W.chg=true;if(k.k!=='fio2'){V.meas.plat=false;V.meas.peep=false}refresh()});
-$('#cues').onchange=()=>refresh();$('#ihold').onclick=()=>{V.pendI=true};$('#ehold').onclick=()=>{V.pendE=true};
+$('#cues').onchange=()=>refresh();$('#ihold').onclick=()=>{V.pendI=true;HU.i.t=performance.now();HU.i.on=1;holdUI()};$('#ehold').onclick=()=>{V.pendE=true;HU.e.t=performance.now();HU.e.on=1;HU.e.n=HU.e.fail=0;holdUI()};
 function loadCase(c){$('#step').dataset.k='';V.c=c;V.s={pinsp:12,ti:1,pmax:40,...CASES[c].s};V.mode=c==='modes'?'pc':'vc';V.prv=null;V.lastVT=null;V.vEnd=null;V.prvLim=false;V.mod={cf:1,r:0};syncMode();V.meas={plat:false,peep:false};V.prev=null;V.step=0;V.score=0;V.tries={};V.entered=-1;resetE();
  document.querySelectorAll('#vcase button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
  if(c==='async'){V.pat='inef';Object.assign(V.s,PAT.inef.s)}anchor();$('#vcasename').textContent=CASES[c].name;$('#ptxt').textContent=CASES[c].pt;refresh()}
@@ -805,7 +821,7 @@ function aimAt(id){const f=G[B.at].dir;const b0=basisFor(B.at,0,0),D=G[id].dir;c
 function tapAim(e){const rc=ov.getBoundingClientRect(),R=rc.height/2,tx=e.clientX-rc.left,ty=e.clientY-rc.top;let best=null,bd=R*.45;
  (KIDS[B.at]||[]).forEach(k=>{const g=G[k];const q=proj(vadd(g.a,vsc(g.dir,Math.min(.6,g.len*.5))));if(!q)return;const d=Math.hypot(rc.width/2+q[0]*R-tx,R-q[1]*R-ty);if(d<bd){bd=d;best=k}});
  if(best){aimAt(best);setHint('Aimed at '+AW[best].n.split(' · ')[0]+'. Hold Advance.')}}
-const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();B[k]=1;try{el.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>B[k]=0));el.addEventListener('contextmenu',e=>e.preventDefault())};
+const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();B[k]=1;el.classList.add('hot');try{el.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>{B[k]=0;el.classList.remove('hot')}));el.addEventListener('contextmenu',e=>e.preventDefault())};
 hold($('#bfw'),'fw');hold($('#bwd'),'bw');
 const KM={w:['fw',1],s:['bw',1],a:['rk',-1],d:['rk',1],ArrowLeft:['rk',-1],ArrowRight:['rk',1],ArrowUp:['fk',1],ArrowDown:['fk',-1]};
 const km=e=>KM[e.key.length===1?e.key.toLowerCase():e.key];
