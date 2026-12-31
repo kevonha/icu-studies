@@ -124,7 +124,7 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
-### 2026-12-31: Claude (artifact 1798719021-e76f; commit: see git log for "Sign-off and agent handoff")
+### 2026-12-31: Claude (artifact 1798719021-e76f; commit 67815a5)
 - Recorded Kevon's physician sign-off (31 Dec 2026) for the PSV mode, the Weaning (PSV) case, Lecture Mode, any-mode cases and the PRVC / APV limit explainer, in the Vent Lab footer and review logs. All labs now carry sign-off.
 - Created this handoff and `REVIEW_PROTOCOL.md`.
 
