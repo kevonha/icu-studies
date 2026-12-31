@@ -3,7 +3,7 @@
 Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
 
 **Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
-**Last updated:** 2026-12-31 by Claude (high-rate physiology and Pmax 60; artifact updated, website pending Kevon's go-ahead)
+**Last updated:** 2026-12-31 by Claude (high-rate physiology, Pmax 60, blood gas from delivered breaths; artifact updated, website pending Kevon's go-ahead)
 
 ---
 
@@ -125,6 +125,12 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Claude (artifact 1798734008-f071; branch `rr-physiology`, not yet on main)
+- Kevon: the blood gas should follow PRVC's slowly changing VT, and missing VT should cause hypoxemia. The displayed blood gas (and case goals, Presenter View status) now follows the breaths actually delivered in the last 10 s: PaCO₂ → 0.863 × VCO₂ / delivered VA, time constant 20 s, rise ≤ 0.6 mmHg/s, fall ≤ 1 mmHg/s; PaO₂ time constant 10 s. About 10× faster than real life; the caption says so. Code: `vmS()` is the steady-state model, `vm()` overlays `E.gas`; `gasStep()` runs every 0.25 s of engine time; breaths are logged in `E.dh`.
+- PaO₂ now scales with the alveolar gas equation (PAO₂ = FiO₂ × 713 − PaCO₂/0.8, relative to PaCO₂ 40), damped when shunt is large (`alvO2()`).
+- ARDS oxygenation goal now PaO₂ ≥ 55 (ARDSNet 55–80 or SpO₂ 88–95%).
+- Fact-check round 3: 0 Critical; caption and shunt damping fixed. Tests as before (ARDS CO₂ step in PC needs P Insp about 25 with Ti 0.5, RR 28; the auto-player does not raise P Insp, a player limit). Physician sign-off pending.
+
 ### 2026-12-31: Claude (artifact 1798732646-bb6a; branch `rr-physiology`, not yet on main)
 - Kevon reported that raising the rate in ARDS had no cost. ARDS-type lungs now exhale more slowly than they inhale (expiratory time constant x2.5 in the ARDS case and ARDS preset, x2.0 pulmonary edema preset, x1.6 obesity preset; a model assumption standing in for higher expiratory resistance and slow compartments). With trapping, alveolar dead space rises (0.18 x (1 − e^(−autoPEEP/7)) x VT) and P/F falls 1% per cmH₂O (max 10%). At RR 30: auto-PEEP about 2–5, PaCO₂ about 70% of the linear fall; gains flatten or reverse by RR 35–40 (Richard 2002; Vieillard-Baron 2002; de Durante 2002).
 - ARDS case: CO₂ step goal now pH ≥ 7.25 (permissive hypercapnia text), PEEP/FiO₂ step pH ≥ 7.20; new hint (shorter Ti, higher flow); new debrief bullet and two sources. PC-only text now says about 530 mL.
@@ -167,5 +173,6 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
   - Lecture presets are teaching values, checked for plausibility mostly by reasoning.
   - Presenter View: reloading the audience window restores the patient and tools but resets the ventilator mode and knobs to the preset defaults.
   - Oxygenation falls at extreme rates (PRVC, Ti 0.9, RR 35–40) are model behaviour beyond the studied range (Richard 2002 found PaO₂ unchanged at RR 30); do not cite studies for them.
+  - Blood-gas kinetics are time-compressed (about 10×); do not teach the rates as real.
   - The PSV physiology is simplified (effort adds to PS; very high PS gives very large breaths).
 - **Ideas Kevon has considered:** Android and iOS app versions that update together with the website.
