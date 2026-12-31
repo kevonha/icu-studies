@@ -126,6 +126,9 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 - (none)
 
 ### 2026-12-31: Claude (branch `rr-physiology`)
+- Lecture Mode: every patient preset now starts on the same ventilator settings (`LBASE`: VC, VT 450, RR 14, PEEP 5, FiO₂ 40%, flow 60, Ti 1.0, PS 10, Pmax 60), so each presentation shows its own problem (Kevon's request; the DKA preset used to start at RR 28). Per-preset `s` removed from `PRE`. The DKA preset now starts deeply sedated (no patient effort; "Sedation Wears Off" turns it on), as in the guided DKA case: pH about 6.83 at the base settings. Normal Lungs preset tuned to PaCO₂ about 41 at the base settings (VCO₂ 180, dead-space fraction 0.05). Panel note lists the base settings. Scenario values only, no new clinical claims (no fact-check).
+
+### 2026-12-31: Claude (branch `rr-physiology`)
 - Asthma and COPD expiratory flow now shows the textbook trapping shape (sharp expiratory peak, slow tail that does not reach zero). Expiratory resistance depends on lung volume: `rExp(c,R,V)` = R × (1 + obs×1.2) / (1 + obs×0.5×(V/500)³); `c.obs` = 1 for the asthma case and Lecture asthma preset, 0.5 for the Lecture COPD preset (COPD case unchanged; it already has airway collapse). The steady-state model solves exhalation numerically (`expEnd`, `expSS`, cached). This is a calibration device: early in exhalation Rexp falls below inspiratory R, which real obstruction does not do; a two-compartment model would be more faithful. Asthma baseline unchanged (total PEEP about 14, plateau 25); getting auto-PEEP ≤ 3 now needs RR about 8–10. Asthma PRVC questions updated (P Insp about 44, peak 49, close to the 45 ceiling at PEEP 5: one bronchospasm event tips it into the pressure-limit state). Step text adds flow-trace teaching and "rate about 10–12 or lower, high inspiratory flow, I:E about 1:4". Fixed a MAP NaN in PSV apnea with these lungs. Fact-check round 5: 0 Critical/Major (NSW ACI crashing asthmatic guide).
 
 ### 2026-12-31: Claude (branch `rr-physiology`)
@@ -179,7 +182,7 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
   - COPD and Asynchrony patients on PSV mostly fail to trigger (auto-PEEP), with low minute ventilation and no apnea alarm. This is plausible, but no case teaches it.
   - The pen drawing clears when Big Text is toggled.
   - Share links open a preset only; slider changes are not saved in the link.
-  - Lecture presets are teaching values, checked for plausibility mostly by reasoning.
+  - Lecture presets are teaching values, checked for plausibility mostly by reasoning. At the shared base settings: ARDS pH 7.15/PaO₂ 43, asthma pH 7.19 with peak 53, obesity PaO₂ 75, edema PaO₂ 57, DKA pH 6.83.
   - Presenter View: reloading the audience window restores the patient and tools but resets the ventilator mode and knobs to the preset defaults.
   - Oxygenation falls at extreme rates (PRVC, Ti 0.9, RR 35–40) are model behaviour beyond the studied range (Richard 2002 found PaO₂ unchanged at RR 30); do not cite studies for them.
   - Blood-gas kinetics are time-compressed (about 10×); do not teach the rates as real.

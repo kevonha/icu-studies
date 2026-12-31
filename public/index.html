@@ -1064,15 +1064,17 @@ function renderStep(m){
  if(all)$('#nx').onclick=nextStep}
 
 /* ---------- LECTURE MODE ---------- */
+/* every Lecture Mode patient starts on the same ventilator settings, so the presentation itself shows the problem */
+const LBASE={vt:450,rr:14,peep:5,fio2:.4,flow:60,ti:1};
 const PRE={
- normal:{n:'Normal Lungs',L:{C:60,R:8,pc:0,eff:0,err:14,amp:6,vco2:200,hco3:24,pf:420,map:85,vdf:.1},s:{vt:450,rr:14,peep:5,fio2:.4,flow:60,ti:1}},
- ards:{n:'ARDS',L:{rex:2.5,C:25,R:12,pc:0,eff:0,err:24,amp:8,vco2:220,hco3:24,pf:120,map:75,vdf:.3},s:{vt:420,rr:22,peep:10,fio2:.7,flow:60,ti:.9}},
- asthma:{n:'Asthma',L:{obs:1,C:50,R:35,pc:0,eff:0,err:24,amp:8,vco2:220,hco3:24,pf:300,map:80,vdf:.25},s:{vt:450,rr:14,peep:5,fio2:.4,flow:60,ti:1}},
- copd:{n:'COPD',L:{obs:.5,C:70,R:22,pc:6,eff:1,err:24,amp:6,vco2:200,hco3:30,pf:260,map:82,vdf:.3},s:{vt:450,rr:14,peep:5,fio2:.35,flow:60,ti:1}},
- obese:{n:'Obesity (Low Chest-Wall Compliance)',L:{rex:1.6,C:30,R:12,pc:0,eff:0,err:20,amp:7,vco2:220,hco3:24,pf:200,map:80,vdf:.15},s:{vt:420,rr:18,peep:10,fio2:.5,flow:60,ti:1}},
- edema:{n:'Pulmonary Edema',L:{rex:2,C:30,R:10,pc:0,eff:0,err:24,amp:8,vco2:200,hco3:22,pf:150,map:78,vdf:.2},s:{vt:450,rr:18,peep:8,fio2:.6,flow:60,ti:1}},
- dka:{n:'DKA (High Ventilatory Demand)',L:{C:55,R:10,pc:0,eff:1,err:32,amp:10,vco2:260,hco3:8,pf:380,map:78,vdf:.1},s:{vt:450,rr:28,peep:5,fio2:.4,flow:60,ti:.9}},
- wean:{n:'Weaning (Stiff Lungs, Fails SBT)',L:{C:22,R:10,pc:0,eff:1,dem:1,err:20,amp:7,vco2:200,hco3:26,pf:190,map:84,vdf:.1,vda:120},s:{vt:420,rr:14,peep:5,fio2:.4,flow:60,ti:1,ps:5}}};
+ normal:{n:'Normal Lungs',L:{C:60,R:8,pc:0,eff:0,err:14,amp:6,vco2:180,hco3:24,pf:420,map:85,vdf:.05}},
+ ards:{n:'ARDS',L:{rex:2.5,C:25,R:12,pc:0,eff:0,err:24,amp:8,vco2:220,hco3:24,pf:120,map:75,vdf:.3}},
+ asthma:{n:'Asthma',L:{obs:1,C:50,R:35,pc:0,eff:0,err:24,amp:8,vco2:220,hco3:24,pf:300,map:80,vdf:.25}},
+ copd:{n:'COPD',L:{obs:.5,C:70,R:22,pc:6,eff:1,err:24,amp:6,vco2:200,hco3:30,pf:260,map:82,vdf:.3}},
+ obese:{n:'Obesity (Low Chest-Wall Compliance)',L:{rex:1.6,C:30,R:12,pc:0,eff:0,err:20,amp:7,vco2:220,hco3:24,pf:200,map:80,vdf:.15}},
+ edema:{n:'Pulmonary Edema',L:{rex:2,C:30,R:10,pc:0,eff:0,err:24,amp:8,vco2:200,hco3:22,pf:150,map:78,vdf:.2}},
+ dka:{n:'DKA (High Ventilatory Demand)',L:{C:55,R:10,pc:0,eff:0,err:32,amp:10,vco2:260,hco3:8,pf:380,map:78,vdf:.1}},
+ wean:{n:'Weaning (Stiff Lungs, Fails SBT)',L:{C:22,R:10,pc:0,eff:1,dem:1,err:20,amp:7,vco2:200,hco3:26,pf:190,map:84,vdf:.1,vda:120}}};
 V.L={...PRE.normal.L};V.lp='normal';
 CASES.lec={name:'Lecture Patient',pt:'',s:{...PRE.normal.s},R:8,vco2:200,vda:150,vdf:()=>.1,hco3:24,comp:()=>60,pf:()=>420,map:()=>85};
 VSTEPS.lec=[{t:'Lecture',q:'Lecture Mode',do:'',goals:[]}];EVENTS.lec=[];
@@ -1097,7 +1099,7 @@ function lecUI(){const L=V.L,p=$('#lecpanel');
  <h4>Tools</h4><div class="seg" id="ltool"><button data-t="split" aria-pressed="${SB.on}">Split Screen</button><button data-t="frz" aria-pressed="${!!W.frz}">Freeze</button><button data-t="pen" aria-pressed="${!!W.pen}">Pen</button><button data-t="clr">Clear Pen</button><button data-t="loops" aria-pressed="${LP.on}">Loops</button><button data-t="aud" aria-pressed="${!!V.aud}">Hide Numbers</button><button data-t="big" aria-pressed="${!!V.big}">Big Text</button>${PV.console?'':'<button data-t="fs">Full Screen</button>'}<button data-t="pv" aria-pressed="${PV.console}">Presenter View</button></div>
  <div id="lsplit" ${SB.on?'':'hidden'}><h4>Second Screen Mode</h4><div class="seg" id="lbm">${[['vc','VC-AC'],['pc','PC-AC'],['prvc','PRVC / APV'],['psv','PSV']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${SB.mode===k}">${n}</button>`).join('')}</div></div>
  <h4>Share This Patient</h4><div class="lshare"><input id="llink" readonly value="${lecLink()}"><button id="lcopy">Copy Link</button></div>
- <p class="small muted" style="margin:8px 0 0">The link opens Lecture Mode with this patient preset. Slider changes are not saved in the link. Presenter View opens a clean bedside screen for a projector while keeping controls on your laptop; both windows must be in the same browser on the same computer. Teaching model with simplified physiology.</p>`;
+ <p class="small muted" style="margin:8px 0 0">Every patient starts on the same settings (VT 450 mL, rate 14, PEEP 5, FiO₂ 40%, flow 60 L/min, Insp. Time 1.0 s, PS 10, Pmax 60), so each presentation shows its own problem. The link opens Lecture Mode with this patient preset. Slider changes are not saved in the link. Presenter View opens a clean bedside screen for a projector while keeping controls on your laptop; both windows must be in the same browser on the same computer. Teaching model with simplified physiology.</p>`;
  $('#lexit').onclick=lecExit;$('#lreset').onclick=()=>{const k=V.lp==='custom'?'normal':V.lp;if(PV.console){pvConPreset(k,true);return}lecGo(k)};
  $('#lpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(PV.console){pvConPreset(b.dataset.p,false);return}lecGo(b.dataset.p)};
  p.querySelectorAll('.lsl input').forEach(x=>x.oninput=()=>{const k=x.dataset.k;V.L[k]=+x.value;if((k==='err'||k==='amp')&&!V.L.eff){V.L.eff=1;if(V.mod.eff!=null)delete V.mod.eff;const cb=$('#leff');if(cb)cb.checked=true;if(PV.console)pvSend({type:'effort',checked:true})}const d=LSL.find(z=>z[0]===k);$('#lv_'+k).textContent=V.L[k]+(d[2]?' '+d[2]:'');V.lp='custom';if(PV.console){$('#lpre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const lk=$('#llink');if(lk)lk.value=lecLink();pvSend({type:'slider',key:k,value:V.L[k]});return}lecChanged()});
@@ -1112,7 +1114,7 @@ function lecAlarm(){if(V.c!=='lec')return '';const pk=E.pkLast||0;return pk>=V.s
 function lecChanged(){W.chg=true;E.hist=[];E.lp=[];V.meas={plat:false,peep:false};anchor();sbSync();refresh()}
 function lecGo(k){if(!PRE[k])k='normal';const was=$('[data-view=vent]').classList.contains('lect');
  if(!was){V.pcase=V.c;V.mode0=SM}else V.mode0=V.mode;
- V.lp=k;PV.basePreset=k;PV.evLog=[];V.L={...PRE[k].L};CASES.lec.s={pinsp:12,pmax:60,ps:10,cyc:25,...PRE[k].s};CASES.lec.pt='Lecture patient: '+PRE[k].n+'. PBW 70 kg.';
+ V.lp=k;PV.basePreset=k;PV.evLog=[];V.L={...PRE[k].L};CASES.lec.s={pinsp:12,pmax:60,ps:10,cyc:25,...LBASE};CASES.lec.pt='Lecture patient: '+PRE[k].n+'. PBW 70 kg.';
  $('[data-view=vent]').classList.add('lect');loadCase('lec');$('#vcasename').textContent=PRE[k].n;sbReset();lecUI();sizeWave();refresh()}
 function lecExit(){if(PV.console)pvEndConsole(true);const s=$('[data-view=vent]');s.classList.remove('lect','big');V.big=false;V.aud=false;$('[data-view=vent] .monitor').classList.remove('aud');SB.on=false;$('#bpane').hidden=true;LP.on=false;$('#loops').hidden=true;W.frz=false;W.pen=false;s.classList.remove('pen');markClr();
  if(location.hash.startsWith('#lecture'))history.replaceState(null,'','#vent');ventTab('step');loadCase(V.pcase&&V.pcase!=='lec'?V.pcase:'ards');sizeWave()}
