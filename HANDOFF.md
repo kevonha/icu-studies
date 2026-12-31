@@ -125,6 +125,9 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Claude (UI fix, branch `rr-physiology`)
+- With Teaching Cues off, the PRVC / APV pressure-limit box shows only its one-line headline ("PRVC / APV has hit its pressure limit: delivering X of Y mL"); the bars, explanation and fix buttons return when cues are on. Kevon's request. No clinical wording changed.
+
 ### 2026-12-31: Claude (artifact 1798734008-f071; branch `rr-physiology`, not yet on main)
 - Kevon: the blood gas should follow PRVC's slowly changing VT, and missing VT should cause hypoxemia. The displayed blood gas (and case goals, Presenter View status) now follows the breaths actually delivered in the last 10 s: PaCO₂ → 0.863 × VCO₂ / delivered VA, time constant 20 s, rise ≤ 0.6 mmHg/s, fall ≤ 1 mmHg/s; PaO₂ time constant 10 s. About 10× faster than real life; the caption says so. Code: `vmS()` is the steady-state model, `vm()` overlays `E.gas`; `gasStep()` runs every 0.25 s of engine time; breaths are logged in `E.dh`.
 - PaO₂ now scales with the alveolar gas equation (PAO₂ = FiO₂ × 713 − PaCO₂/0.8, relative to PaCO₂ 40), damped when shunt is large (`alvO2()`).

@@ -990,7 +990,7 @@ $('#vstart').value=SM;$('#vstart').onchange=e=>{SM=e.target.value;try{localStora
 function eqPi(c,base,vt,ti){return Math.max(5,Math.min(40,Math.round(vmodel(c,{...base,vt,ti,pmax:300},'prvc').pi)))}
 function limInfo(){const c=curCase(),s=V.s,m=vm(),cap=s.pmax-10-s.peep,need=vmodel(c,{...s,pmax:300},'prvc').pi,Tt=60/s.rr,tiL=Math.min(2.5,Math.max(s.ti,Math.round(3*m.tau*10)/10),Math.floor((Tt-.6)*10)/10),
  needL=tiL>s.ti?vmodel(c,{...s,ti:tiL,pmax:300},'prvc').pi:need,plat=s.peep+s.vt/m.C;return {cap,need,tiL,needL,plat,C:m.C,R:m.R,tau:m.tau}}
-function limPanel(){const L=limInfo(),s=V.s,mx=Math.max(L.need,L.cap)*1.1,why=[],fx=[];
+function limPanel(){if(!$('#cues').checked)return `<div class="lim"><b class="h" style="margin:0">PRVC / APV has hit its pressure limit: delivering ${f1(LV())} of ${V.s.vt} mL</b></div>`;const L=limInfo(),s=V.s,mx=Math.max(L.need,L.cap)*1.1,why=[],fx=[];
  const resist=L.R>=20||vm().auto>=2;if(resist)why.push(`<b>High airway resistance:</b> R ${f1(L.R)} cmH₂O/L/s, τ ${L.tau.toFixed(2)} s, auto-PEEP ${vm().auto.toFixed(1)}. Flow is still running when each breath ends, so extra pressure buys little volume.`);
  if(L.C<35)why.push(`<b>Stiff lungs:</b> compliance is ${f1(L.C)} mL/cmH₂O, so ${s.vt} mL needs a plateau of about ${f1(L.plat)}.`);
  const tiOK=(60/s.rr-L.tiL)>=3*L.tau&&vm().auto<2;
