@@ -3,7 +3,7 @@
 Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
 
 **Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
-**Last updated:** 2026-12-31 by Claude (high-rate physiology, Pmax 60, blood gas from delivered breaths; artifact updated, website pending Kevon's go-ahead)
+**Last updated:** 2026-12-31 by Claude (Vent Lab physiology updates signed off by Kevon and released to the website)
 
 ---
 
@@ -125,6 +125,9 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Claude — release (branch `rr-physiology` merged to main)
+- Kevon signed off (31 Dec 2026) on all of today's Vent Lab changes listed below down to "high-rate physiology" (high-rate ARDS physiology, Pmax 60, blood gas from delivered breaths, alveolar gas equation, limit box with cues off, effort sliders and ineffective-trigger cue, asthma/COPD expiratory flow, Lecture Mode base settings). Footer updated; released to icustudies.com.
+
 ### 2026-12-31: Claude (branch `rr-physiology`)
 - Lecture Mode: every patient preset now starts on the same ventilator settings (`LBASE`: VC, VT 450, RR 14, PEEP 5, FiO₂ 40%, flow 60, Ti 1.0, PS 10, Pmax 60), so each presentation shows its own problem (Kevon's request; the DKA preset used to start at RR 28). Per-preset `s` removed from `PRE`. The DKA preset now starts deeply sedated (no patient effort; "Sedation Wears Off" turns it on), as in the guided DKA case: pH about 6.83 at the base settings. Normal Lungs preset tuned to PaCO₂ about 41 at the base settings (VCO₂ 180, dead-space fraction 0.05). Panel note lists the base settings. Scenario values only, no new clinical claims (no fact-check).
 
@@ -137,13 +140,13 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### 2026-12-31: Claude (UI fix, branch `rr-physiology`)
 - With Teaching Cues off, the PRVC / APV pressure-limit box shows only its one-line headline ("PRVC / APV has hit its pressure limit: delivering X of Y mL"); the bars, explanation and fix buttons return when cues are on. Kevon's request. No clinical wording changed.
 
-### 2026-12-31: Claude (artifact 1798734008-f071; branch `rr-physiology`, not yet on main)
+### 2026-12-31: Claude (artifact 1798734008-f071; branch `rr-physiology`, released 31 Dec)
 - Kevon: the blood gas should follow PRVC's slowly changing VT, and missing VT should cause hypoxemia. The displayed blood gas (and case goals, Presenter View status) now follows the breaths actually delivered in the last 10 s: PaCO₂ → 0.863 × VCO₂ / delivered VA, time constant 20 s, rise ≤ 0.6 mmHg/s, fall ≤ 1 mmHg/s; PaO₂ time constant 10 s. About 10× faster than real life; the caption says so. Code: `vmS()` is the steady-state model, `vm()` overlays `E.gas`; `gasStep()` runs every 0.25 s of engine time; breaths are logged in `E.dh`.
 - PaO₂ now scales with the alveolar gas equation (PAO₂ = FiO₂ × 713 − PaCO₂/0.8, relative to PaCO₂ 40), damped when shunt is large (`alvO2()`).
 - ARDS oxygenation goal now PaO₂ ≥ 55 (ARDSNet 55–80 or SpO₂ 88–95%).
 - Fact-check round 3: 0 Critical; caption and shunt damping fixed. Tests as before (ARDS CO₂ step in PC needs P Insp about 25 with Ti 0.5, RR 28; the auto-player does not raise P Insp, a player limit). Physician sign-off pending.
 
-### 2026-12-31: Claude (artifact 1798732646-bb6a; branch `rr-physiology`, not yet on main)
+### 2026-12-31: Claude (artifact 1798732646-bb6a; branch `rr-physiology`, released 31 Dec)
 - Kevon reported that raising the rate in ARDS had no cost. ARDS-type lungs now exhale more slowly than they inhale (expiratory time constant x2.5 in the ARDS case and ARDS preset, x2.0 pulmonary edema preset, x1.6 obesity preset; a model assumption standing in for higher expiratory resistance and slow compartments). With trapping, alveolar dead space rises (0.18 x (1 − e^(−autoPEEP/7)) x VT) and P/F falls 1% per cmH₂O (max 10%). At RR 30: auto-PEEP about 2–5, PaCO₂ about 70% of the linear fall; gains flatten or reverse by RR 35–40 (Richard 2002; Vieillard-Baron 2002; de Durante 2002).
 - ARDS case: CO₂ step goal now pH ≥ 7.25 (permissive hypercapnia text), PEEP/FiO₂ step pH ≥ 7.20; new hint (shorter Ti, higher flow); new debrief bullet and two sources. PC-only text now says about 530 mL.
 - Pmax 60 everywhere; asthma PRVC questions rewritten (now not pressure-limited: P Insp about 40, plateau 28, total PEEP 17, VT 550). PRVC explainer wording updated.
