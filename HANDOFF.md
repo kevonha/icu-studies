@@ -126,6 +126,9 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 - (none)
 
 ### 2026-12-31: Claude (branch `rr-physiology`)
+- Asthma and COPD expiratory flow now shows the textbook trapping shape (sharp expiratory peak, slow tail that does not reach zero). Expiratory resistance depends on lung volume: `rExp(c,R,V)` = R × (1 + obs×1.2) / (1 + obs×0.5×(V/500)³); `c.obs` = 1 for the asthma case and Lecture asthma preset, 0.5 for the Lecture COPD preset (COPD case unchanged; it already has airway collapse). The steady-state model solves exhalation numerically (`expEnd`, `expSS`, cached). This is a calibration device: early in exhalation Rexp falls below inspiratory R, which real obstruction does not do; a two-compartment model would be more faithful. Asthma baseline unchanged (total PEEP about 14, plateau 25); getting auto-PEEP ≤ 3 now needs RR about 8–10. Asthma PRVC questions updated (P Insp about 44, peak 49, close to the 45 ceiling at PEEP 5: one bronchospasm event tips it into the pressure-limit state). Step text adds flow-trace teaching and "rate about 10–12 or lower, high inspiratory flow, I:E about 1:4". Fixed a MAP NaN in PSV apnea with these lungs. Fact-check round 5: 0 Critical/Major (NSW ACI crashing asthmatic guide).
+
+### 2026-12-31: Claude (branch `rr-physiology`)
 - Lecture Mode: moving the patient rate or effort (Pmus) slider now turns Patient Breathing on. New teaching cue when at least 2 patient efforts in 15 s fail to trigger (not shown in the COPD and asynchrony cases, which ask about this): explains the auto-PEEP threshold load and that Total Rate counts only delivered breaths. Kevon reported the rate not rising with Pmus 15 and patient rate 32 in an asthma patient with R 50: that was real ineffective triggering (about 9–14 cmH₂O of auto-PEEP). Fact-check round 4: 0 Critical/Major, wording fixed (Prinianakis, Intensive Care Med 2003).
 
 ### 2026-12-31: Claude (UI fix, branch `rr-physiology`)
