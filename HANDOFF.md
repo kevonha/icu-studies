@@ -3,7 +3,7 @@
 Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
 
 **Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
-**Last updated:** 2026-12-31 by Claude (Presenter View built by Gemini, reviewed by Claude; live on website)
+**Last updated:** 2026-12-31 by Claude (high-rate physiology and Pmax 60; artifact updated, website pending Kevon's go-ahead)
 
 ---
 
@@ -55,7 +55,7 @@ Routing is by URL hash. Labs (`const views` in the script):
 - **Title Case** for headings, labels, buttons, questions and answer choices. The app applies it automatically to case questions.
 - Ventilator **settings are green** boxes under "Ventilator Settings"; measured values stay neutral.
 - Adaptive pressure mode is named **"PRVC / APV"**. No brand-specific mode variants.
-- The simulator follows the **Hamilton rule**: total inspiratory pressure (PEEP + P Insp) stays at least 10 cmH₂O below **Pmax** (high pressure alarm), with steps of at most 2 cmH₂O per breath. Pmax defaults to 45 (50 in obesity), a teaching choice that the page states.
+- The simulator follows the **Hamilton rule**: total inspiratory pressure (PEEP + P Insp) stays at least 10 cmH₂O below **Pmax** (high pressure alarm), with steps of at most 2 cmH₂O per breath. Pmax starts at **60** (the simulator maximum) in every case and Lecture Mode patient, at Kevon's request, so lectures can show high pressures; the page states this is a teaching choice.
 - Every clinical screen has a **Sources** list and a **"Content last reviewed … physician sign-off …"** line. Keep them current.
 - Answer choices are shuffled. The right answer must not be guessable by length or wording.
 - **Fix errors you come across** (bugs, guessable answers, broken goals) without asking first. Tell Kevon what you fixed.
@@ -125,6 +125,12 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Claude (artifact 1798732646-bb6a; branch `rr-physiology`, not yet on main)
+- Kevon reported that raising the rate in ARDS had no cost. ARDS-type lungs now exhale more slowly than they inhale (expiratory time constant x2.5 in the ARDS case and ARDS preset, x2.0 pulmonary edema preset, x1.6 obesity preset; a model assumption standing in for higher expiratory resistance and slow compartments). With trapping, alveolar dead space rises (0.18 x (1 − e^(−autoPEEP/7)) x VT) and P/F falls 1% per cmH₂O (max 10%). At RR 30: auto-PEEP about 2–5, PaCO₂ about 70% of the linear fall; gains flatten or reverse by RR 35–40 (Richard 2002; Vieillard-Baron 2002; de Durante 2002).
+- ARDS case: CO₂ step goal now pH ≥ 7.25 (permissive hypercapnia text), PEEP/FiO₂ step pH ≥ 7.20; new hint (shorter Ti, higher flow); new debrief bullet and two sources. PC-only text now says about 530 mL.
+- Pmax 60 everywhere; asthma PRVC questions rewritten (now not pressure-limited: P Insp about 40, plateau 28, total PEEP 17, VT 550). PRVC explainer wording updated.
+- Fact-check (2 rounds): 0 Critical; Majors fixed. Tests: all cases play through in VC, PC and PRVC (COPD/DKA/async auto-player gaps are old player limits, unchanged), all labs no errors, no sideways scroll at 360/390/820 px. Physician sign-off pending.
+
 ### 2026-12-31: Gemini (built) and Claude (reviewed) — artifact 1798723081-2bb0; commit 951c075 on main
 - Vent Lab Lecture Mode **Presenter View**: a projector window shows only the bedside view; the lecturer's window holds presets, patient builder, live events and tools, plus an Audience Screen Status card (connection, settings, pressures, blood gas, alarms, applied events), Reopen Audience Screen and End Presenter View. Full Screen button on the audience window.
 - Gemini worked from 9434327 on the PC (no GitHub push rights, so it handed over the file through ai-hub). Claude verified the file's SHA-256, read the full diff, and retested in Playwright: two-window sync (slider, event, split screen, loops, mode switch mirrored back, audience reload re-sync, End Presenter View), all labs with no page errors, no sideways scroll at 390 px. No clinical wording changed (status alarms reuse existing app wording), so no fact-check.
@@ -160,5 +166,6 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
   - Share links open a preset only; slider changes are not saved in the link.
   - Lecture presets are teaching values, checked for plausibility mostly by reasoning.
   - Presenter View: reloading the audience window restores the patient and tools but resets the ventilator mode and knobs to the preset defaults.
+  - Oxygenation falls at extreme rates (PRVC, Ti 0.9, RR 35–40) are model behaviour beyond the studied range (Richard 2002 found PaO₂ unchanged at RR 30); do not cite studies for them.
   - The PSV physiology is simplified (effort adds to PS; very high PS gives very large breaths).
 - **Ideas Kevon has considered:** Android and iOS app versions that update together with the website.
