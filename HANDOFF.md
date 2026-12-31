@@ -1,0 +1,158 @@
+# ICU Studies: Handoff for Agents
+
+Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
+
+**Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
+**Last updated:** 2026-12-31 by Claude (sign-off recorded; this handoff created)
+
+---
+
+## 1. What This Is
+
+ICU Studies is an interactive teaching website for critical care fellows and residents, modeled on ICU Reasoning Lab. Learners **predict, act, watch and explain** on simulated patients. It is educational simulation with fictional patients, never clinical decision support.
+
+**Goals**
+- Teach bedside reasoning in ventilator management, bronchoscopy, airway, echo and shock.
+- Every clinical statement must be accurate, sourced and signed off by Kevon (see section 5).
+- Work well on a phone and on a projector (Vent Lab Lecture Mode is used for live lectures to residents).
+- Stay public with no login, so Kevon can share it with colleagues for feedback.
+
+**Live site:** https://icustudies.com (and www.icustudies.com)
+
+---
+
+## 2. Where Things Live
+
+| Thing | Location | Notes |
+|---|---|---|
+| The whole app | `public/index.html` in GitHub repo `kevonha/icu-studies` (branch `main`) | One self-contained HTML file (about 660 KB): HTML, CSS and JS inline. No build step. |
+| Hosting | Cloudflare Workers static assets, auto-deployed from `main` | `wrangler.jsonc` serves `./public`. A push to `main` goes live in about 1 minute. Files outside `public/` (like this one) are not served. |
+| Claude working copy | Claude artifact "ICU Studies", slug `b215ddae-40dc-40b0-8fec-16958103fc6e` | Only Claude sessions in Kevon's account can reach it. It must stay identical to `public/index.html` (section 4). |
+| Review logs | Claude Project "ICU App" docs, `claude/Review log - <module>.md` | One log per module. Non-Claude agents: write your log to `reviews/` in this repo instead, and Claude sessions will copy it into the Project. |
+| Review protocol | Claude Project doc `claude/Medical Accuracy Review Protocol.md`; copy in this repo: `REVIEW_PROTOCOL.md` | Mandatory for clinical content. |
+| This handoff | `HANDOFF.md` in this repo, and the same text in the Claude Project as `claude/HANDOFF - ICU Studies.md` | Keep both identical. |
+
+---
+
+## 3. The App
+
+Routing is by URL hash. Labs (`const views` in the script):
+
+| Hash | Lab | Contents |
+|---|---|---|
+| `#home` | Home | Lab cards |
+| `#vent` | Vent Lab | Live ventilator simulator (VC, PC, PRVC / APV, PSV) with 9 guided cases: ARDS, Asthma, COPD, DKA, Peak Pressure Alarm, Obesity, Asynchrony, PC vs PRVC, Weaning (PSV). "Cases Start In" choice; **Lecture Mode** (presets, patient builder, live events, split screen, freeze, pen, loops, hide numbers, big text, full screen). |
+| `#lecture-<preset>` | Vent Lab in Lecture Mode | Presets: normal, ards, asthma, copd, obese, edema, dka, wean |
+| `#bronch` | Bronch Lab | 3D bronchoscope, segment navigator, EBUS station quiz (TNM 9th edition) |
+| `#airway` | Airway Lab | Laryngoscopy, anatomy drill, airway cases (DAS 2025 wording) |
+| `#echo` | Echo Lab | Simulated ultrasound from a 3D chest, views, wall motion, shock cases |
+| `#hf` | Heart Failure Lab | PV loops, MCS devices, problems and cases |
+| `#trials` | Trials | Landmark trials library (about 468 entries) |
+| `#progress` | My Progress | Stored in the browser only (`localStorage` key `icuLab.v1`; Vent start mode in `icuLab.startMode`). Keep these keys and ids stable so saved progress still loads. |
+
+**Standing design rules (from Kevon)**
+- **Title Case** for headings, labels, buttons, questions and answer choices. The app applies it automatically to case questions.
+- Ventilator **settings are green** boxes under "Ventilator Settings"; measured values stay neutral.
+- Adaptive pressure mode is named **"PRVC / APV"**. No brand-specific mode variants.
+- The simulator follows the **Hamilton rule**: total inspiratory pressure (PEEP + P Insp) stays at least 10 cmH₂O below **Pmax** (high pressure alarm), with steps of at most 2 cmH₂O per breath. Pmax defaults to 45 (50 in obesity), a teaching choice that the page states.
+- Every clinical screen has a **Sources** list and a **"Content last reviewed … physician sign-off …"** line. Keep them current.
+- Answer choices are shuffled. The right answer must not be guessable by length or wording.
+- **Fix errors you come across** (bugs, guessable answers, broken goals) without asking first. Tell Kevon what you fixed.
+
+---
+
+## 4. How to Make a Change Safely
+
+Several agents may work at the same time. **Never overwrite someone else's newer work.**
+
+### Before you start
+1. Read the newest entries in the Change Log (section 7) and any open items (section 8).
+2. Get the latest version:
+   - Repo: `git fetch origin main`, then `git log --oneline -5 origin/main`. Work from `origin/main`.
+   - Claude sessions also: call `get_artifact` for the slug above and note its version. Then check that the artifact and the repo hold the same file: compare `list_files` sha256 with `sha256sum` of `public/index.html` from `origin/main`.
+   - **If they differ**, the newer one wins, and you must bring the other in line before editing. Check the Change Log to see which one is newer. Never edit an older copy.
+3. Add a line under "In Progress" in section 7 (who, what, start time) and push it, so others know.
+
+### While you work
+- Make small, targeted edits to `public/index.html`. Do not rewrite or reformat the file.
+- Do not rename functions or top-level variables without searching the whole file: there are many labs in one script, and a duplicate `function` name silently overrides another lab's.
+- Test in a real browser (for example Playwright with Chromium): open every lab, check there are no page errors, check no sideways scroll at 390 px width, and play through any case you changed.
+
+### Before you release
+1. Run the review process (section 5) for any clinical change.
+2. **Re-check for newer work.** Fetch again and compare with the version you started from (repo commit, and the artifact version for Claude). If someone released in the meantime, merge your change onto theirs, then retest. Never push over it.
+3. Claude sessions: update the artifact first (`publish_files` with the `base_version` you just checked). A version conflict means someone else saved: re-read and merge.
+4. **Website:** push to `main` **only when Kevon asks** ("update the website"). Then wait about 75 s and confirm the change is live on both https://icustudies.com and https://www.icustudies.com (for example, `curl` the page and grep for your new text).
+
+### After you release
+1. Write or update the module's review log (section 2).
+2. **Update this HANDOFF.md** (section 6) and push it in the same commit as the change, or right after.
+
+---
+
+## 5. Review Rules (Summary)
+
+The full rules are in `REVIEW_PROTOCOL.md`. In short:
+
+- **Any clinical content change** (teaching text, questions, numbers, thresholds, anatomy, algorithms, trial or guideline claims) must be checked by an **independent fact-check agent** before release. That agent did not write the content, checks each claim against a retrieved source (not memory), and defaults to doubt.
+- Severity: **Critical** (could harm a patient if acted on; blocks release), **Major** (wrong or outdated; fix before release), **Minor**.
+- Extra reviewers, run when triggered, in this order:
+  1. **Simulator Tester** (models, cases, layout) and **Image Reviewer** (anatomy, ultrasound, waveforms)
+  2. **Teaching Reviewer** and **Simulated Fellow** (questions and cases)
+  3. **Fact-check** last
+- Re-check any clinical wording changed after the fact-check.
+- Contested points are shown to learners as contested, with both sides.
+- **Kevon gives final sign-off.** Until he does, the screen's footer says "physician sign-off pending". Once he signs off, update the footer and the log.
+- Pure code or UI fixes with no clinical wording skip the fact-check, but still need testing.
+
+---
+
+## 6. Rule: Keep This Handoff Current
+
+**Every update to the app must update this file.** At minimum:
+- Add a Change Log entry: date, agent, what changed, artifact version (Claude), commit hash, review result, and sign-off status.
+- Move finished work out of "In Progress".
+- Update "Open Items" (add what you found, remove what you fixed).
+- Update sections 3–5 if a rule, lab, file location or setting changed.
+- Change "Last updated" at the top.
+- Keep the Claude Project copy (`claude/HANDOFF - ICU Studies.md`) identical. Non-Claude agents who cannot reach it should note "Project copy not updated" in their Change Log entry, and the next Claude session will sync it.
+
+---
+
+## 7. Change Log (newest first)
+
+### In Progress
+- (none)
+
+### 2026-12-31: Claude (artifact 1798719021-e76f; commit: see git log for "Sign-off and agent handoff")
+- Recorded Kevon's physician sign-off (31 Dec 2026) for the PSV mode, the Weaning (PSV) case, Lecture Mode, any-mode cases and the PRVC / APV limit explainer, in the Vent Lab footer and review logs. All labs now carry sign-off.
+- Created this handoff and `REVIEW_PROTOCOL.md`.
+
+### 2026-12-31: Claude (commit 5ce0b86, artifact 1798694499-c1c5)
+- PRVC / APV switched to the Hamilton rule (Pmax − 10, total pressure; 2 cmH₂O steps); setting renamed "Pmax (High Pressure Alarm)", default 45. Compact limit panel on phones. Fact-check: 0 Critical, 1 Major (fixed).
+
+### 2026-12-31: Claude (commit a67d77b)
+- Tidal volume target rounded to 10 mL after mode switches (code fix).
+
+### 2026-12-30: Claude (commit f1e8ff6, artifact 1798692713-35ef)
+- Vent Lab: Lecture Mode, "Cases Start In" (VC / PC / PRVC), pressure-mode versions of the ARDS and asthma questions, PRVC pressure-limit explainer, PSV row in Compare Modes, alarm bar above the waveform. Fixed two older steps (COPD counterbalance, flow starvation). Full review: 0 Critical, 0 Major open. Log: "Review log - Vent Lab lecture mode and PRVC".
+
+### 2026-12-30: Claude (commit 54a9406, artifact 1798684745-1267)
+- Vent Lab: PSV mode and Weaning (PSV) case; green ventilator settings. Log: "Review log - Vent Lab PSV and weaning".
+
+### Earlier
+- See the review logs in the Claude Project for: Bronch Lab anatomy, EBUS, Vent Lab modes and disease sections, case question rewrite, guideline updates (TNM 9, AHA/ACC PE 2026, ASE 2025, ATS 2024), Airway Lab 3D (DAS 2025), Echo Lab, Heart Failure Lab, and Landmark Trials.
+
+---
+
+## 8. Open Items
+
+- **Guideline Watcher** (monthly source check) is defined in the protocol but not scheduled.
+- **ESC pulmonary embolism guideline** is due in 2027: re-review the Echo Lab PE case when it is published.
+- **Vent Lab:**
+  - COPD and Asynchrony patients on PSV mostly fail to trigger (auto-PEEP), with low minute ventilation and no apnea alarm. This is plausible, but no case teaches it.
+  - The pen drawing clears when Big Text is toggled.
+  - Share links open a preset only; slider changes are not saved in the link.
+  - Lecture presets are teaching values, checked for plausibility mostly by reasoning.
+  - The PSV physiology is simplified (effort adds to PS; very high PS gives very large breaths).
+- **Ideas Kevon has considered:** Android and iOS app versions that update together with the website.
