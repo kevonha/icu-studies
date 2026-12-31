@@ -990,7 +990,7 @@ function renderModeCard(){const i={...MODEINFO[V.mode],tr:(TRY[V.c]||{})[V.mode]
 $('#vmsel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===V.mode)return;V.prev=vm();anchor();const nm=b.dataset.m;
  if(V.mode==='psv'&&nm!=='psv'){V.s.vt=V.s.bvt||V.s.vt;V.s.pinsp=Math.max(V.s.pinsp,12);V.s.ti=1}
  const tiP=V.mode==='vc'?Math.max(.8,Math.min(1,V.eq.ti)):V.eq.ti;
- if(nm==='psv'){}else if(V.mode==='psv'){}else if(nm==='pc'){V.s.ti=tiP;V.s.pinsp=V.mode==='vc'?eqPi(curCase(),V.s,V.eq.vt,tiP):V.eq.pinsp}else{V.s.vt=Math.max(250,Math.min(800,V.mode==='pc'?vmodel(curCase(),V.s,'pc').vt:V.mode==='psv'?V.s.vt:V.eq.vt));if(nm==='prvc')V.s.ti=tiP}
+ if(nm==='psv'){}else if(V.mode==='psv'){}else if(nm==='pc'){V.s.ti=tiP;V.s.pinsp=V.mode==='vc'?eqPi(curCase(),V.s,V.eq.vt,tiP):V.eq.pinsp}else{V.s.vt=Math.round(Math.max(250,Math.min(800,V.mode==='pc'?vmodel(curCase(),V.s,'pc').vt:V.mode==='psv'?V.s.vt:V.eq.vt))/10)*10;if(nm==='prvc')V.s.ti=tiP}
  W.chg=true;V.mode=nm;E.psvN=0;E.hist=[];E.apnea=false;E.psv0=E.t;if(nm==='psv'){E.starts=[];E.since=0}V.prvD=null;V.prv=nm==='prvc'?Math.max(5,V.mode==='pc'?V.s.pinsp:Math.round(V.prev.pplat-V.s.peep)):null;V.lastVT=null;V.prvLim=false;V.meas={plat:false,peep:false};syncMode();refresh()};
 $('#vev').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.prev=vm();EVENTS[V.c][+b.dataset.i][1]();W.chg=true;E.hist=[];E.psv0=E.t;V.meas={plat:false,peep:false};refresh()};
 const ventTab=t=>document.querySelectorAll('#vtab button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);$('#'+b.dataset.t).hidden=!on});
