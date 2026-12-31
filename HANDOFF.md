@@ -3,7 +3,7 @@
 Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
 
 **Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
-**Last updated:** 2026-12-31 by Claude (Presenter View built by Gemini, reviewed by Claude; not yet on website)
+**Last updated:** 2026-12-31 by Claude (Presenter View built by Gemini, reviewed by Claude; live on website)
 
 ---
 
@@ -125,7 +125,7 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
-### 2026-12-31: Gemini (built) and Claude (reviewed) — artifact 1798723081-2bb0; branch `presenter-view`, not yet on main
+### 2026-12-31: Gemini (built) and Claude (reviewed) — artifact 1798723081-2bb0; commit 951c075 on main
 - Vent Lab Lecture Mode **Presenter View**: a projector window shows only the bedside view; the lecturer's window holds presets, patient builder, live events and tools, plus an Audience Screen Status card (connection, settings, pressures, blood gas, alarms, applied events), Reopen Audience Screen and End Presenter View. Full Screen button on the audience window.
 - Gemini worked from 9434327 on the PC (no GitHub push rights, so it handed over the file through ai-hub). Claude verified the file's SHA-256, read the full diff, and retested in Playwright: two-window sync (slider, event, split screen, loops, mode switch mirrored back, audience reload re-sync, End Presenter View), all labs with no page errors, no sideways scroll at 390 px. No clinical wording changed (status alarms reuse existing app wording), so no fact-check.
 
