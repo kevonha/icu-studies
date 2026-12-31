@@ -125,6 +125,9 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Claude (branch `rr-physiology`)
+- Lecture Mode: moving the patient rate or effort (Pmus) slider now turns Patient Breathing on. New teaching cue when at least 2 patient efforts in 15 s fail to trigger (not shown in the COPD and asynchrony cases, which ask about this): explains the auto-PEEP threshold load and that Total Rate counts only delivered breaths. Kevon reported the rate not rising with Pmus 15 and patient rate 32 in an asthma patient with R 50: that was real ineffective triggering (about 9–14 cmH₂O of auto-PEEP). Fact-check round 4: 0 Critical/Major, wording fixed (Prinianakis, Intensive Care Med 2003).
+
 ### 2026-12-31: Claude (UI fix, branch `rr-physiology`)
 - With Teaching Cues off, the PRVC / APV pressure-limit box shows only its one-line headline ("PRVC / APV has hit its pressure limit: delivering X of Y mL"); the bars, explanation and fix buttons return when cues are on. Kevon's request. No clinical wording changed.
 

@@ -881,7 +881,7 @@ function resetE(){V.pendI=V.pendE=false;Object.assign(E,{vh:[],apnea:false,psvN:
 const effort=()=>{const c=curCase();return c.effort?c.effort():null};
 const pmus=(e,t)=>!e?0:t<e.ti?-e.amp*Math.sin(Math.PI/2*t/e.ti):-e.amp*Math.exp(-(t-e.ti)/.12);
 const recent=(a,w=15)=>a.filter(t=>E.t-(t.t??t)<=w);
-function startBreath(kind){const m=vm();if(E.ph==='exp'&&E.lastF*60<-3)E.m1=E.lastF*60;
+function startBreath(kind){const m=vm();E.vEE=E.V;if(E.ph==='exp'&&E.lastF*60<-3)E.m1=E.lastF*60;
  if(kind==='pt'&&V.pendE&&++HU.e.n>=3){V.pendE=false;HU.e.fail=1}
  if(kind==='pt'&&E.t-E.lastExp<.6){E.dbl.push(E.t);E.m3=true}
  if(V.mode==='prvc'&&V.prv==null)V.prv=10;
@@ -973,6 +973,7 @@ function refresh(){
  $('#valarm').innerHTML=AL.join('');
  if(V.c==='async'&&(V.step%2===1||VSTEPS.async[V.step].done))$('#vpstate').innerHTML+=`<div class="small" style="margin-top:6px">Last 15 s: ${recent(E.ineff||[]).length} ineffective effort${recent(E.ineff||[]).length===1?'':'s'} · ${recent(E.dbl||[]).length} stacked breath${recent(E.dbl||[]).length===1?'':'s'}</div>`;
  const cue=$('#cue');if($('#cues').checked&&m.auto>1.5&&V.c!=='async'&&!(V.c==='copd'&&V.step===0)){cue.hidden=false;cue.innerHTML='<b>Look at the flow trace:</b> expiratory flow does not return to zero before the next breath (red dots), and the volume never returns to baseline. That is gas trapping. Measure it with an Expiratory Hold.'}else cue.hidden=true;
+ {const ni=recent(E.ineff||[]).length;if($('#cues').checked&&effort()&&ni>=2&&V.c!=='async'&&V.c!=='copd'){cue.hidden=false;cue.innerHTML=(m.auto>1.5?cue.innerHTML+'<br>':'')+`<b>Patient efforts are not triggering:</b> ${ni} efforts in the last 15 s produced no breath (dips in expiratory flow that do not cross zero). Each effort must first overcome the trapped pressure (auto-PEEP about ${Math.max(0,(E.vEE??m.trap)/m.C).toFixed(0)} cmH₂O) before flow can reverse and reach the trigger threshold, so the ventilator does not trigger. Efforts early in exhalation or during a machine breath are also missed. Total Rate counts only delivered breaths; the patient\'s real rate is higher.`}}
  renderStep(m);
  if(PV.audience&&!PV.syncing)pvSendSnap(false)}
 $('#knobs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=KN.find(x=>x.k===b.dataset.k);V.prev=vm();
@@ -1093,7 +1094,7 @@ function lecUI(){const L=V.L,p=$('#lecpanel');
  <p class="small muted" style="margin:8px 0 0">The link opens Lecture Mode with this patient preset. Slider changes are not saved in the link. Presenter View opens a clean bedside screen for a projector while keeping controls on your laptop; both windows must be in the same browser on the same computer. Teaching model with simplified physiology.</p>`;
  $('#lexit').onclick=lecExit;$('#lreset').onclick=()=>{const k=V.lp==='custom'?'normal':V.lp;if(PV.console){pvConPreset(k,true);return}lecGo(k)};
  $('#lpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(PV.console){pvConPreset(b.dataset.p,false);return}lecGo(b.dataset.p)};
- p.querySelectorAll('.lsl input').forEach(x=>x.oninput=()=>{const k=x.dataset.k;V.L[k]=+x.value;const d=LSL.find(z=>z[0]===k);$('#lv_'+k).textContent=V.L[k]+(d[2]?' '+d[2]:'');V.lp='custom';if(PV.console){$('#lpre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const lk=$('#llink');if(lk)lk.value=lecLink();pvSend({type:'slider',key:k,value:V.L[k]});return}lecChanged()});
+ p.querySelectorAll('.lsl input').forEach(x=>x.oninput=()=>{const k=x.dataset.k;V.L[k]=+x.value;if((k==='err'||k==='amp')&&!V.L.eff){V.L.eff=1;if(V.mod.eff!=null)delete V.mod.eff;const cb=$('#leff');if(cb)cb.checked=true;if(PV.console)pvSend({type:'effort',checked:true})}const d=LSL.find(z=>z[0]===k);$('#lv_'+k).textContent=V.L[k]+(d[2]?' '+d[2]:'');V.lp='custom';if(PV.console){$('#lpre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const lk=$('#llink');if(lk)lk.value=lecLink();pvSend({type:'slider',key:k,value:V.L[k]});return}lecChanged()});
  $('#leff').onchange=e=>{V.L.eff=e.target.checked?1:0;if(V.mod.eff!=null)delete V.mod.eff;if(PV.console){pvSend({type:'effort',checked:!!V.L.eff});return}lecChanged()};
  $('#lev').onclick=e=>{const b=e.target.closest('button');if(!b)return;const idx=+b.dataset.i;if(PV.console){LEV[idx][1]();if(LEV[idx][0]==='Undo All Events')PV.evLog=[];else PV.evLog.push(LEV[idx][0]);pvSend({type:'event',index:idx});lecUI();pvRenderStatus();return}V.prev=vm();LEV[idx][1]();if(LEV[idx][0]==='Undo All Events')PV.evLog=[];else PV.evLog.push(LEV[idx][0]);lecChanged()};
  $('#ltool').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='pv'){PV.console?pvReopen():pvStartConsole();return}if(PV.console){pvConTool(t);return}lecTool(t)};
