@@ -168,14 +168,40 @@ nav a[aria-current=page]{background:#1d2a32;color:#fff;box-shadow:inset 0 -3px 0
 .lim ul{margin:4px 0 8px;padding-left:18px}.limd summary{cursor:pointer;font-weight:600;margin:6px 0 2px;min-height:32px}.lim .fx{display:flex;flex-wrap:wrap;gap:6px}.lim .fx button{background:#22303a;color:#fff;border-color:#4a5c66;min-height:40px;font-size:14px}
 .vstart{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}.vstart select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .fixnote{font-size:13px;color:var(--mute);margin:0 0 8px}
+.pv-aud header,.pv-aud .vtop,.pv-aud .vpt,.pv-aud .vstart,.pv-aud .side,.pv-aud #lecpanel,.pv-aud #vtabs,.pv-aud #freecard,.pv-aud .vsrc-card,.pv-aud #vreset,.pv-aud .pv-cname{display:none!important}
+.pv-aud [data-view=vent]>.wrap{max-width:1680px;padding-top:10px}
+.pv-aud .vbar{margin-bottom:8px;justify-content:space-between}.pv-aud:not(.pv-isfs) .vbar{padding-right:108px}
+.pv-aud .vgrid{grid-template-columns:minmax(0,1fr)!important}
+#pvfs{display:none;position:fixed;top:10px;right:12px;z-index:30;min-height:36px;padding:0 12px;font-size:13px;background:#1b262d;color:#e9f1f3;border:1px solid #394b56;opacity:.85}
+#pvfs:hover{opacity:1}.pv-aud #pvfs{display:inline-flex;align-items:center}.pv-aud.pv-isfs #pvfs{display:none!important}
+.pv-con .monitor,.pv-con .vbar{display:none!important}
+.pv-con .vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+@media(max-width:900px){.pv-con .vgrid{grid-template-columns:minmax(0,1fr)}}
+#pvstatus{display:none}.pv-con #pvstatus{display:block}
+.pv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pv-head h3{margin:0}
+.pv-conn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--soft)}
+.pv-conn i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--bad)}
+.pv-conn.ok{border-color:var(--ok);color:var(--ok)}.pv-conn.ok i{background:var(--ok)}.pv-conn.no{border-color:var(--bad);color:var(--bad)}
+.pv-act{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pv-tip{font-size:13px;color:var(--mute);margin:0 0 12px}
+.pv-meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.pv-set{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pv-set span{background:#0c2a1c;color:#9ee8c0;border:1px solid #23a35f;border-radius:8px;padding:4px 8px;font-size:13px}.pv-set b{color:#6ff2a8;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.pv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+@media(max-width:480px){.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pv-tile{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 8px}.pv-tile span{display:block;font-size:12px;color:var(--mute)}.pv-tile b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:18px}.pv-tile.warn b{color:var(--bad)}
+.pv-abg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px;padding:8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-align:center}
+@media(max-width:480px){.pv-abg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pv-abg span{display:block;font-size:11px;color:var(--mute)}.pv-abg b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px}
+.pv-al{background:#5a1712;color:#ffd7d2;border:1px solid #ff8077;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;margin-bottom:8px}
+.pv-evs{font-size:13px;color:var(--mute);margin-top:4px}.pv-evs b{color:var(--ink)}
 </style>
-<section data-view="vent" hidden><div class="wrap">
+<section data-view="vent" hidden><button id="pvfs" type="button">Full Screen</button><div class="wrap">
 <div class="vtop"><h2>Vent Lab</h2><button id="lecbtn" class="btn">Lecture Mode</button><div class="seg" id="vcase"><button data-c="ards">ARDS</button><button data-c="asthma">Asthma</button><button data-c="copd">COPD</button><button data-c="dka">DKA</button><button data-c="hpa">Peak Pressure Alarm</button><button data-c="obese">Obesity</button><button data-c="async">Asynchrony</button><button data-c="modes">PC vs PRVC</button><button data-c="wean">Weaning (PSV)</button></div></div>
 <div class="vbar"><div class="vpt"><svg width="40" height="40" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--soft)"/><path d="M28 10v14M28 24l-9 8v8M28 24l9 8v8" stroke="var(--teal)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/><ellipse cx="39" cy="40" rx="7" ry="9" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg><div><b class="small muted">Your Patient</b><div id="ptxt"></div></div></div>
 <div class="seg" id="vmsel"><button data-m="vc">VC-AC</button><button data-m="pc">PC-AC</button><button data-m="prvc">PRVC / APV</button><button data-m="psv">PSV</button></div><label class="vstart small">Cases Start In <select id="vstart"><option value="vc">VC-AC</option><option value="pc">PC-AC</option><option value="prvc">PRVC / APV</option></select></label></div>
 <div class="vgrid">
 <div class="monitor">
-<div class="top"><span><span id="vmode">VC · A/C</span> · <span id="vcasename"></span></span><label class="cuet"><input type="checkbox" id="cues" checked> Teaching cues</label></div>
+<div class="top"><span><span id="vmode">VC · A/C</span><span class="pv-cname"> · <span id="vcasename"></span></span></span><label class="cuet"><input type="checkbox" id="cues" checked> Teaching cues</label></div>
 <div id="valarm" role="status"></div>
 <div class="vscr"><div class="wv"><canvas id="wave" aria-label="Live ventilator waveforms: pressure, flow and volume"></canvas><canvas id="mark" aria-hidden="true"></canvas></div>
 <div class="reads" id="reads"></div></div>
@@ -186,6 +212,12 @@ nav a[aria-current=page]{background:#1d2a32;color:#fff;box-shadow:inset 0 -3px 0
 <div class="knobs" id="knobs"></div>
 <div class="abg" id="abg"></div>
 <p class="abgcap">Settings take effect on the next breath. Blood gas at these settings, steady state. Arrows show the change since your last adjustment.</p>
+</div>
+<div class="card" id="pvstatus" hidden>
+<div class="pv-head"><h3>Audience Screen Status</h3><span class="pv-conn no" id="pvconn"><i></i>Audience Screen: Not Connected</span></div>
+<div class="pv-act"><button id="pvreopen" type="button">Reopen Audience Screen</button><button id="pvend" class="btn" type="button">End Presenter View</button></div>
+<p class="pv-tip">Drag the audience window to the projector, then click Full Screen on it.</p>
+<div id="pvbody"></div>
 </div>
 <div class="side">
 <div class="card" id="lecpanel"></div>
@@ -636,10 +668,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- routing ---------- */
 const views=['home','vent','bronch','airway','echo','hf','trials','progress'];
-function route(){const h=location.hash.slice(1),lp=/^lecture(-[a-z]+)?$/.test(h);const v=lp?'vent':views.includes(h)?h:'home';
+function route(){const h=location.hash.slice(1),lp=/^lecture(-[a-z]+)?$/.test(h),pp=/^present(-[a-z]+)?$/.test(h);const v=(lp||pp)?'vent':views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='vent'){sizeWave()}if(lp&&window.lecGo)setTimeout(()=>window.lecGo(h.split('-')[1]||'normal'),0); if(v==='progress')renderProg(); window.scrollTo(0,0);const nv=$('#nav'),ca=nv.querySelector('[aria-current]');if(ca)nv.scrollLeft=ca.offsetLeft-nv.offsetLeft-(nv.clientWidth-ca.offsetWidth)/2}
+ if(!pp&&window.pvLeaveAud)window.pvLeaveAud();
+ if(pp){document.body.classList.add('pv-aud');$('[data-view=vent]').classList.add('pv-aud')}
+ if(v==='vent'){sizeWave()}if(lp&&window.lecGo)setTimeout(()=>window.lecGo(h.split('-')[1]||'normal'),0);if(pp&&window.pvStartAud)setTimeout(()=>window.pvStartAud(h.split('-')[1]||'normal'),0); if(v==='progress')renderProg(); window.scrollTo(0,0);const nv=$('#nav'),ca=nv.querySelector('[aria-current]');if(ca)nv.scrollLeft=ca.offsetLeft-nv.offsetLeft-(nv.clientWidth-ca.offsetWidth)/2}
 addEventListener('hashchange',route);
 
 /* ---------- MODEL-START ---------- */
@@ -867,7 +901,7 @@ function sample(t){if(E.t==null)resetE();let g=0;while(E.t<t&&g++<400)eng(Math.m
  const o=[E.paw,E.f*60,E.V,E.m1,E.m2,E.pm,E.m3];E.m1=E.m2=E.m3=null;(E.lp=E.lp||[]).push([E.paw,E.f*60,E.V]);if(E.lp.length>800)E.lp.splice(0,E.lp.length-800);return o}
 
 function frame(now){
- if(W.W&&!$('[data-view=vent]').hidden&&!W.frz){
+ if(W.W&&!$('[data-view=vent]').hidden&&!W.frz&&!PV.console){
   const dt=Math.min(.05,(now-(W.last||now))/1000);const t0=W.t,t1=t0+dt;
   const c0=Math.floor((t0%W.win)/W.win*W.W),c1=Math.floor((t1%W.win)/W.win*W.W);
   let n=(c1-c0+W.W)%W.W;for(let i=1;i<=n;i++){const c=(c0+i)%W.W;W.cols[c]=sample(t0+dt*i/n);if(SB.on)SB.cols[c%SB.cols.length]=sampleB(t0+dt*i/n);W.chgc=W.chgc||[];W.chgc[c]=false;if(W.chg){for(let j=1;j<50;j++)W.chgc[(c-j+W.W)%W.W]=false;W.chgc[c]=true;W.chg=false}}
@@ -929,7 +963,8 @@ function refresh(){
  $('#valarm').innerHTML=AL.join('');
  if(V.c==='async'&&(V.step%2===1||VSTEPS.async[V.step].done))$('#vpstate').innerHTML+=`<div class="small" style="margin-top:6px">Last 15 s: ${recent(E.ineff||[]).length} ineffective effort${recent(E.ineff||[]).length===1?'':'s'} · ${recent(E.dbl||[]).length} stacked breath${recent(E.dbl||[]).length===1?'':'s'}</div>`;
  const cue=$('#cue');if($('#cues').checked&&m.auto>1.5&&V.c!=='async'&&!(V.c==='copd'&&V.step===0)){cue.hidden=false;cue.innerHTML='<b>Look at the flow trace:</b> expiratory flow does not return to zero before the next breath (red dots), and the volume never returns to baseline. That is gas trapping. Measure it with an Expiratory Hold.'}else cue.hidden=true;
- renderStep(m)}
+ renderStep(m);
+ if(PV.audience&&!PV.syncing)pvSendSnap(false)}
 $('#knobs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=KN.find(x=>x.k===b.dataset.k);V.prev=vm();
  let v=V.s[k.k]+k.st*+b.dataset.d;if(k.k==='ti')v=Math.round(v*10)/10;if(k.k==='fio2'){v=Math.round(v*100)/100;if(v<.25&&b.dataset.d<0)v=.21;if(V.s.fio2===.21&&b.dataset.d>0)v=.25}
  V.s[k.k]=Math.max(k.min,Math.min(k.max,v));anchor();W.chg=true;E.hist=[];E.psv0=E.t;if(k.k!=='fio2'){V.meas.plat=false;V.meas.peep=false}refresh()});
@@ -1042,27 +1077,27 @@ function lecUI(){const L=V.L,p=$('#lecpanel');
  <label class="cuet"><input type="checkbox" id="leff" ${L.eff?'checked':''}> Patient Breathing (Triggers the Ventilator)</label></div>
  <button id="lreset" style="margin-top:8px">Reset Patient</button>
  <h4>Live Events</h4><div class="seg" id="lev">${LEV.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join('')}</div>
- <h4>Tools</h4><div class="seg" id="ltool"><button data-t="split" aria-pressed="${SB.on}">Split Screen</button><button data-t="frz" aria-pressed="${!!W.frz}">Freeze</button><button data-t="pen" aria-pressed="${!!W.pen}">Pen</button><button data-t="clr">Clear Pen</button><button data-t="loops" aria-pressed="${LP.on}">Loops</button><button data-t="aud" aria-pressed="${!!V.aud}">Hide Numbers</button><button data-t="big" aria-pressed="${!!V.big}">Big Text</button><button data-t="fs">Full Screen</button></div>
+ <h4>Tools</h4><div class="seg" id="ltool"><button data-t="split" aria-pressed="${SB.on}">Split Screen</button><button data-t="frz" aria-pressed="${!!W.frz}">Freeze</button><button data-t="pen" aria-pressed="${!!W.pen}">Pen</button><button data-t="clr">Clear Pen</button><button data-t="loops" aria-pressed="${LP.on}">Loops</button><button data-t="aud" aria-pressed="${!!V.aud}">Hide Numbers</button><button data-t="big" aria-pressed="${!!V.big}">Big Text</button>${PV.console?'':'<button data-t="fs">Full Screen</button>'}<button data-t="pv" aria-pressed="${PV.console}">Presenter View</button></div>
  <div id="lsplit" ${SB.on?'':'hidden'}><h4>Second Screen Mode</h4><div class="seg" id="lbm">${[['vc','VC-AC'],['pc','PC-AC'],['prvc','PRVC / APV'],['psv','PSV']].map(([k,n])=>`<button data-m="${k}" aria-pressed="${SB.mode===k}">${n}</button>`).join('')}</div></div>
  <h4>Share This Patient</h4><div class="lshare"><input id="llink" readonly value="${lecLink()}"><button id="lcopy">Copy Link</button></div>
- <p class="small muted" style="margin:8px 0 0">The link opens Lecture Mode with this patient preset. Slider changes are not saved in the link. Teaching model with simplified physiology.</p>`;
- $('#lexit').onclick=lecExit;$('#lreset').onclick=()=>lecGo(V.lp==='custom'?'normal':V.lp);
- $('#lpre').onclick=e=>{const b=e.target.closest('button');if(b)lecGo(b.dataset.p)};
- p.querySelectorAll('.lsl input').forEach(x=>x.oninput=()=>{const k=x.dataset.k;V.L[k]=+x.value;const d=LSL.find(z=>z[0]===k);$('#lv_'+k).textContent=V.L[k]+(d[2]?' '+d[2]:'');V.lp='custom';lecChanged()});
- $('#leff').onchange=e=>{V.L.eff=e.target.checked?1:0;if(V.mod.eff!=null)delete V.mod.eff;lecChanged()};
- $('#lev').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.prev=vm();LEV[+b.dataset.i][1]();lecChanged()};
- $('#ltool').onclick=e=>{const b=e.target.closest('button');if(b)lecTool(b.dataset.t)};
- $('#lbm').onclick=e=>{const b=e.target.closest('button');if(!b)return;SB.mode=b.dataset.m;sbReset();lecUI()};
+ <p class="small muted" style="margin:8px 0 0">The link opens Lecture Mode with this patient preset. Slider changes are not saved in the link. Presenter View opens a clean bedside screen for a projector while keeping controls on your laptop; both windows must be in the same browser on the same computer. Teaching model with simplified physiology.</p>`;
+ $('#lexit').onclick=lecExit;$('#lreset').onclick=()=>{const k=V.lp==='custom'?'normal':V.lp;if(PV.console){pvConPreset(k,true);return}lecGo(k)};
+ $('#lpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(PV.console){pvConPreset(b.dataset.p,false);return}lecGo(b.dataset.p)};
+ p.querySelectorAll('.lsl input').forEach(x=>x.oninput=()=>{const k=x.dataset.k;V.L[k]=+x.value;const d=LSL.find(z=>z[0]===k);$('#lv_'+k).textContent=V.L[k]+(d[2]?' '+d[2]:'');V.lp='custom';if(PV.console){$('#lpre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));const lk=$('#llink');if(lk)lk.value=lecLink();pvSend({type:'slider',key:k,value:V.L[k]});return}lecChanged()});
+ $('#leff').onchange=e=>{V.L.eff=e.target.checked?1:0;if(V.mod.eff!=null)delete V.mod.eff;if(PV.console){pvSend({type:'effort',checked:!!V.L.eff});return}lecChanged()};
+ $('#lev').onclick=e=>{const b=e.target.closest('button');if(!b)return;const idx=+b.dataset.i;if(PV.console){LEV[idx][1]();if(LEV[idx][0]==='Undo All Events')PV.evLog=[];else PV.evLog.push(LEV[idx][0]);pvSend({type:'event',index:idx});lecUI();pvRenderStatus();return}V.prev=vm();LEV[idx][1]();if(LEV[idx][0]==='Undo All Events')PV.evLog=[];else PV.evLog.push(LEV[idx][0]);lecChanged()};
+ $('#ltool').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='pv'){PV.console?pvReopen():pvStartConsole();return}if(PV.console){pvConTool(t);return}lecTool(t)};
+ $('#lbm').onclick=e=>{const b=e.target.closest('button');if(!b)return;SB.mode=b.dataset.m;if(PV.console){pvSend({type:'splitMode',mode:SB.mode});lecUI();return}sbReset();lecUI()};
  $('#lcopy').onclick=async()=>{const i=$('#llink');try{await navigator.clipboard.writeText(i.value);$('#lcopy').textContent='Copied'}catch(x){i.select();$('#lcopy').textContent='Press Ctrl+C'}setTimeout(()=>{const c=$('#lcopy');if(c)c.textContent='Copy Link'},1800)};
- $('#lecbuild').hidden=!!V.aud}
+ $('#lecbuild').hidden=!PV.console&&!!V.aud}
 function lecLink(){const base=/icustudies\.com$/.test(location.hostname)?location.origin+location.pathname:'https://icustudies.com/';return base+'#lecture-'+(V.lp==='custom'?'normal':V.lp)}
 function lecAlarm(){if(V.c!=='lec')return '';const pk=E.pkLast||0;return pk>=V.s.pmax?`<div class="alarm">HIGH PRESSURE ALARM · Peak ${f1(pk)} cmH₂O at or above the upper limit (${V.s.pmax}). A real ventilator ends the breath here; this simulator delivers it so you can see the cause.</div>`:''}
 function lecChanged(){W.chg=true;E.hist=[];E.lp=[];V.meas={plat:false,peep:false};anchor();sbSync();refresh()}
 function lecGo(k){if(!PRE[k])k='normal';const was=$('[data-view=vent]').classList.contains('lect');
  if(!was){V.pcase=V.c;V.mode0=SM}else V.mode0=V.mode;
- V.lp=k;V.L={...PRE[k].L};CASES.lec.s={pinsp:12,pmax:45,ps:10,cyc:25,...PRE[k].s};CASES.lec.pt='Lecture patient: '+PRE[k].n+'. PBW 70 kg.';
+ V.lp=k;PV.basePreset=k;PV.evLog=[];V.L={...PRE[k].L};CASES.lec.s={pinsp:12,pmax:45,ps:10,cyc:25,...PRE[k].s};CASES.lec.pt='Lecture patient: '+PRE[k].n+'. PBW 70 kg.';
  $('[data-view=vent]').classList.add('lect');loadCase('lec');$('#vcasename').textContent=PRE[k].n;sbReset();lecUI();sizeWave();refresh()}
-function lecExit(){const s=$('[data-view=vent]');s.classList.remove('lect','big');V.big=false;V.aud=false;$('[data-view=vent] .monitor').classList.remove('aud');SB.on=false;$('#bpane').hidden=true;LP.on=false;$('#loops').hidden=true;W.frz=false;W.pen=false;s.classList.remove('pen');markClr();
+function lecExit(){if(PV.console)pvEndConsole(true);const s=$('[data-view=vent]');s.classList.remove('lect','big');V.big=false;V.aud=false;$('[data-view=vent] .monitor').classList.remove('aud');SB.on=false;$('#bpane').hidden=true;LP.on=false;$('#loops').hidden=true;W.frz=false;W.pen=false;s.classList.remove('pen');markClr();
  if(location.hash.startsWith('#lecture'))history.replaceState(null,'','#vent');ventTab('step');loadCase(V.pcase&&V.pcase!=='lec'?V.pcase:'ards');sizeWave()}
 function lecTool(t){const sec=$('[data-view=vent]');
  if(t==='split'){SB.on=!SB.on;$('#bpane').hidden=!SB.on;if(SB.on){if(SB.mode===V.mode)SB.mode=V.mode==='prvc'?'vc':'prvc';requestAnimationFrame(()=>{lecSizeB();sbReset()})}}
@@ -1124,7 +1159,188 @@ function drawLoops(){if(!lpv.width||lpv.width===300)sizeLoops();const pts=(E.lp|
   g.strokeStyle=col;g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>{const x=X(p[xi]),y=Y(p[yi]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()};
  one(lpv,0,2,[0,sc[0][1]],[0,sc[2][1]],'Pressure cmH₂O','Volume mL','#ffd23f');one(lfv,2,1,[0,sc[2][1]],sc[1],'Volume mL','Flow L/min','#3ddc84')}
 
-window.lecGo=lecGo;
+/* presenter view (two-window console + audience) */
+const PV={id:Math.random().toString(36).slice(2),ch:null,console:false,audience:false,win:null,connected:false,lastBeat:0,snap:null,evLog:[],basePreset:'normal',audBase:'normal',hbTimer:null,chkTimer:null,snapT:0,syncing:false,inited:false};
+function pvInit(){
+ if(PV.inited)return;PV.inited=true;
+ if(typeof BroadcastChannel==='function'){try{PV.ch=new BroadcastChannel('icu-present');PV.ch.onmessage=e=>{if(e&&e.data)pvRecv(e.data)}}catch(x){PV.ch=null}}
+ if(!PV.ch){addEventListener('storage',e=>{if(e.key!=='icuPresent.msg'||!e.newValue)return;try{const d=JSON.parse(e.newValue);if(d&&d.from!==PV.id)pvRecv(d)}catch(x){}})}
+ const fb=$('#pvfs');if(fb)fb.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}};
+ const rb=$('#pvreopen');if(rb)rb.onclick=pvReopen;
+ const eb=$('#pvend');if(eb)eb.onclick=()=>pvEndConsole(false);
+ document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('pv-isfs',!!document.fullscreenElement);if(PV.audience)setTimeout(()=>{sizeWave();lecSizeB();sizeLoops()},50)});
+ addEventListener('pagehide',()=>{if(PV.audience)pvSend({type:'bye'})});
+}
+function pvSend(msg){
+ pvInit();const m={...msg,from:PV.id};
+ if(PV.ch){try{PV.ch.postMessage(m)}catch(x){}}
+ else{try{localStorage.setItem('icuPresent.msg',JSON.stringify({...m,_t:Date.now(),_r:Math.random()}))}catch(x){}}
+}
+function pvAudUrl(){const k=V.lp==='custom'?(PV.basePreset||'normal'):V.lp;return location.href.split('#')[0]+'#present-'+(PRE[k]?k:'normal')}
+function pvStartConsole(){
+ pvInit();PV.basePreset=V.lp==='custom'?(PV.basePreset||'normal'):V.lp;
+ PV.win=window.open(pvAudUrl(),'icuPresent');
+ PV.console=true;PV.connected=false;PV.lastBeat=0;PV.snap=null;
+ $('[data-view=vent]').classList.add('pv-con');$('#pvstatus').hidden=false;
+ clearInterval(PV.chkTimer);PV.chkTimer=setInterval(pvCheckConn,1000);
+ lecUI();pvRenderStatus();
+}
+function pvReopen(){
+ pvInit();PV.win=window.open(pvAudUrl(),'icuPresent');
+ if(PV.win)try{PV.win.focus()}catch(x){}
+}
+function pvEndConsole(exiting){
+ if(!PV.console)return;
+ const sn=PV.snap;
+ pvSend({type:'close'});
+ if(PV.win&&!PV.win.closed){try{PV.win.close()}catch(x){}}
+ PV.win=null;PV.console=false;PV.connected=false;PV.lastBeat=0;PV.snap=null;
+ clearInterval(PV.chkTimer);PV.chkTimer=null;
+ const sec=$('[data-view=vent]');sec.classList.remove('pv-con');$('#pvstatus').hidden=true;
+ if(!exiting){
+  if(sn&&sn.mode){V.mode=sn.mode;if(sn.s)V.s={...V.s,...sn.s};syncMode()}
+  const pk=PRE[V.lp]?V.lp:PV.basePreset;
+  if(PRE[pk]){CASES.lec.pt='Lecture patient: '+PRE[pk].n+'. PBW 70 kg.';$('#vcasename').textContent=PRE[pk].n;$('#ptxt').textContent=CASES.lec.pt}
+  $('#bpane').hidden=!SB.on;$('#loops').hidden=!LP.on;
+  sec.classList.toggle('pen',!!W.pen);sec.classList.toggle('big',!!V.big);
+  $('[data-view=vent] .monitor').classList.toggle('aud',!!V.aud);
+  lecUI();sizeWave();if(SB.on)requestAnimationFrame(()=>{lecSizeB();sbReset()});if(LP.on)requestAnimationFrame(sizeLoops);lecChanged();
+ }
+}
+function pvConPreset(k,isReset){
+ if(!PRE[k])k='normal';V.lp=k;PV.basePreset=k;V.L={...PRE[k].L};V.mod={cf:1,r:0};PV.evLog=[];
+ pvSend(isReset?{type:'reset',preset:k}:{type:'preset',preset:k});
+ lecUI();pvRenderStatus();
+}
+function pvConTool(t){
+ if(t==='split')SB.on=!SB.on;
+ else if(t==='frz')W.frz=!W.frz;
+ else if(t==='pen')W.pen=!W.pen;
+ else if(t==='loops')LP.on=!LP.on;
+ else if(t==='aud')V.aud=!V.aud;
+ else if(t==='big')V.big=!V.big;
+ pvSend({type:'tool',tool:t});
+ lecUI();
+}
+function pvFullState(){
+ return {type:'sync',preset:V.lp,basePreset:PV.basePreset,L:{...V.L},mod:{...V.mod},evLog:[...PV.evLog],
+  tools:{split:!!SB.on,splitMode:SB.mode,frz:!!W.frz,pen:!!W.pen,loops:!!LP.on,aud:!!V.aud,big:!!V.big}};
+}
+function pvStartAud(k){
+ pvInit();if(!PRE[k])k='normal';
+ PV.audience=true;PV.console=false;PV.audBase=k;PV.syncing=true;
+ document.body.classList.add('pv-aud');document.body.classList.toggle('pv-isfs',!!document.fullscreenElement);
+ const sec=$('[data-view=vent]');sec.classList.add('pv-aud');sec.classList.remove('pv-con');$('#pvstatus').hidden=true;
+ lecGo(k);requestAnimationFrame(sizeWave);
+ clearInterval(PV.hbTimer);PV.hbTimer=setInterval(()=>{if(!PV.syncing)pvSendSnap(true)},1000);
+ pvSend({type:'hello'});
+ setTimeout(()=>{if(PV.audience&&PV.syncing){PV.syncing=false;pvSendSnap(true)}},250);
+}
+function pvLeaveAud(){
+ if(!PV.audience)return;
+ PV.audience=false;clearInterval(PV.hbTimer);PV.hbTimer=null;
+ document.body.classList.remove('pv-aud','pv-isfs');
+ $('[data-view=vent]').classList.remove('pv-aud');
+}
+function pvBuildSnap(){
+ const m=vm(),s=V.s,live=V.lastVT!=null?V.lastVT:m.vt,rt=E.starts?rrTot():s.rr;
+ const pk=V.mode==='psv'?(E.apnea?f1(E.pkLast||m.ppeak):f1(s.peep+s.ps)):f1(E.pkLast!=null?E.pkLast:m.ppeak);
+ const rs=V.mode==='psv'&&!E.apnea&&live>0&&E.starts&&E.starts.length>1?f1(rt/(live/1000)):null;
+ const al=[];
+ if(V.mode==='psv'&&E.apnea)al.push('Apnea: Backup Volume-Control Breaths Running (VT '+(s.bvt||s.vt)+' mL at 12/min)');
+ if(V.mode==='prvc'&&V.prvLim)al.push('PRVC / APV Pressure Limit Reached: Delivering '+f1(live)+' of '+s.vt+' mL');
+ if(V.c==='lec'&&(E.pkLast||0)>=s.pmax)al.push('High Pressure Alarm: Peak '+f1(E.pkLast)+' cmH₂O (Pmax '+s.pmax+')');
+ const sets=KMODE[V.mode].map(k=>{const d=KALL[k],v=s[k],val=k==='fio2'?Math.round(v*100):k==='ti'?v.toFixed(1):v;
+  return [V.mode==='prvc'&&k==='vt'?'Target VT':d.n,val+(d.u?' '+d.u:'')]});
+ return {type:'snap',mode:V.mode,modeLabel:{vc:'VC-AC',pc:'PC-AC',prvc:'PRVC / APV',psv:'PSV'}[V.mode],
+  preset:V.lp,presetName:PRE[V.lp]?PRE[V.lp].n:'Custom',s:{...V.s},sets,
+  ppeak:pk,pplat:V.meas.plat?f1(m.pplat):null,ptot:V.meas.peep?f1(m.ptot):null,auto:m.auto.toFixed(1),
+  vt:f1(live),rr:V.mode==='psv'&&!(E.starts&&E.starts.length)?null:rt,mv:(live*rt/1000).toFixed(1),
+  rsbi:rs,map:f1(m.map),
+  abg:{ph:m.ph.toFixed(2),paco2:f1(m.paco2),pao2:f1(m.pao2),hco3:f1(m.hco3),sao2:f1(m.sao2),pf:f1(m.pf),fio2:Math.round(s.fio2*100)},
+  alarms:al,evLog:[...PV.evLog],C:f1(m.C),R:f1(m.R),
+  tools:{split:!!SB.on,splitMode:SB.mode,frz:!!W.frz,pen:!!W.pen,loops:!!LP.on,aud:!!V.aud,big:!!V.big}};
+}
+function pvSendSnap(force){
+ if(!PV.audience||V.c!=='lec')return;
+ const now=Date.now();if(!force&&now-PV.snapT<150)return;
+ PV.snapT=now;pvSend(pvBuildSnap());
+}
+function pvCheckConn(){
+ if(!PV.console)return;
+ const ok=PV.lastBeat>0&&(Date.now()-PV.lastBeat)<3200;
+ if(ok!==PV.connected){PV.connected=ok;pvRenderStatus()}
+}
+function pvSyncToolsUI(T){
+ if(!T)return;
+ if(SB.on&&T.split&&T.splitMode&&SB.mode!==T.splitMode){
+  SB.mode=T.splitMode;
+  const lb=$('#lbm');if(lb)lb.querySelectorAll('button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===SB.mode));
+ }
+}
+function pvRenderStatus(){
+ if(!PV.console)return;
+ const cn=$('#pvconn'),bd=$('#pvbody');if(!cn||!bd)return;
+ cn.className='pv-conn '+(PV.connected?'ok':'no');
+ cn.innerHTML='<i></i>'+(PV.connected?'Audience Screen: Connected':'Audience Screen: Not Connected');
+ const d=PV.snap;
+ if(!d){bd.innerHTML='<p class="muted small" style="margin:8px 0 0">Waiting for Audience Screen…</p>';return}
+ const evs=d.evLog&&d.evLog.length?d.evLog.map(esc).join(', '):'None';
+ bd.innerHTML=`<div class="pv-meta"><span><b>Mode:</b> ${esc(d.modeLabel)}</span><span><b>Patient:</b> ${esc(d.presetName)}</span><span><b>C:</b> ${d.C} · <b>R:</b> ${d.R}</span></div>`+
+  `<div class="pv-set">${d.sets.map(([n,v])=>`<span>${esc(n)} <b>${esc(v)}</b></span>`).join('')}</div>`+
+  (d.alarms&&d.alarms.length?d.alarms.map(a=>`<div class="pv-al">${esc(a)}</div>`).join(''):'')+
+  `<div class="pv-grid">`+
+  `<div class="pv-tile${d.alarms&&d.alarms.length?' warn':''}"><span>P Peak</span><b>${d.ppeak}</b></div>`+
+  `<div class="pv-tile${d.pplat!=null&&d.pplat>30?' warn':''}"><span>P Plat</span><b>${d.pplat!=null?d.pplat:'—'}</b></div>`+
+  `<div class="pv-tile"><span>Total PEEP</span><b>${d.ptot!=null?d.ptot:'—'}</b></div>`+
+  `<div class="pv-tile"><span>VT (Exhaled)</span><b>${d.vt} mL</b></div>`+
+  `<div class="pv-tile"><span>Total Rate</span><b>${d.rr!=null?d.rr:'—'}/min</b></div>`+
+  `<div class="pv-tile"><span>Minute Vol</span><b>${d.mv} L/min</b></div>`+
+  `<div class="pv-tile${d.abg.sao2<90?' warn':''}"><span>SpO₂</span><b>${d.abg.sao2}%</b></div>`+
+  `<div class="pv-tile${d.map<65?' warn':''}"><span>MAP</span><b>${d.map}</b></div>`+
+  (d.rsbi!=null?`<div class="pv-tile${d.rsbi>105?' warn':''}"><span>RSBI</span><b>${d.rsbi}</b></div>`:`<div class="pv-tile"><span>P/F</span><b>${d.abg.pf}</b></div>`)+
+  `</div>`+
+  `<div class="pv-abg"><div><span>pH</span><b>${d.abg.ph}</b></div><div><span>PaCO₂</span><b>${d.abg.paco2}</b></div><div><span>PaO₂</span><b>${d.abg.pao2}</b></div><div><span>HCO₃⁻</span><b>${d.abg.hco3}</b></div></div>`+
+  `<div class="pv-evs"><b>Applied Events:</b> ${evs}</div>`;
+}
+function pvRecv(msg){
+ if(!msg||msg.from===PV.id)return;
+ if(PV.console){
+  if(msg.type==='hello'){PV.lastBeat=Date.now();PV.connected=true;pvSend(pvFullState());pvRenderStatus();return}
+  if(msg.type==='snap'){PV.lastBeat=Date.now();PV.connected=true;PV.snap=msg;pvSyncToolsUI(msg.tools);pvRenderStatus();return}
+  if(msg.type==='bye'){PV.lastBeat=0;PV.connected=false;pvRenderStatus();return}
+  return;
+ }
+ if(PV.audience){
+  if(msg.type==='close'){pvLeaveAud();try{window.close()}catch(x){}return}
+  if(msg.type==='preset'){const k=PRE[msg.preset]?msg.preset:'normal';PV.audBase=k;lecGo(k);pvSendSnap(true);return}
+  if(msg.type==='reset'){const k=msg.preset&&PRE[msg.preset]?msg.preset:(V.lp==='custom'?'normal':V.lp);PV.audBase=k;lecGo(k);pvSendSnap(true);return}
+  if(msg.type==='slider'){if(msg.key&&LSL.some(z=>z[0]===msg.key)){V.L[msg.key]=+msg.value;V.lp='custom';lecChanged();pvSendSnap(true)}return}
+  if(msg.type==='effort'){V.L.eff=msg.checked?1:0;if(V.mod.eff!=null)delete V.mod.eff;lecChanged();pvSendSnap(true);return}
+  if(msg.type==='event'){const ev=LEV[msg.index];if(ev){V.prev=vm();ev[1]();if(ev[0]==='Undo All Events')PV.evLog=[];else PV.evLog.push(ev[0]);lecChanged();pvSendSnap(true)}return}
+  if(msg.type==='tool'){if(['split','frz','pen','clr','loops','aud','big'].includes(msg.tool)){lecTool(msg.tool);pvSendSnap(true)}return}
+  if(msg.type==='splitMode'){if(['vc','pc','prvc','psv'].includes(msg.mode)){SB.mode=msg.mode;sbReset();lecUI();pvSendSnap(true)}return}
+  if(msg.type==='sync'){
+   PV.syncing=true;
+   const base=msg.basePreset&&PRE[msg.basePreset]?msg.basePreset:(msg.preset&&PRE[msg.preset]?msg.preset:'normal');
+   if(V.c!=='lec'||PV.audBase!==base){lecGo(base);PV.audBase=base}
+   V.lp=msg.preset||base;
+   if(msg.L)V.L={...V.L,...msg.L};
+   if(msg.mod)V.mod={cf:1,r:0,...msg.mod};
+   PV.evLog=Array.isArray(msg.evLog)?[...msg.evLog]:[];
+   const T=msg.tools||{};
+   if(T.splitMode&&['vc','pc','prvc','psv'].includes(T.splitMode))SB.mode=T.splitMode;
+   if(Boolean(T.split)!==Boolean(SB.on))lecTool('split');else if(SB.on)sbReset();
+   if(Boolean(T.frz)!==Boolean(W.frz))lecTool('frz');
+   if(Boolean(T.pen)!==Boolean(W.pen))lecTool('pen');
+   if(Boolean(T.loops)!==Boolean(LP.on))lecTool('loops');
+   if(Boolean(T.aud)!==Boolean(V.aud))lecTool('aud');
+   if(Boolean(T.big)!==Boolean(V.big))lecTool('big');
+   PV.syncing=false;lecChanged();pvSendSnap(true);
+  }
+ }
+}
+window.lecGo=lecGo;window.pvStartAud=pvStartAud;window.pvLeaveAud=pvLeaveAud;
 /* ---------- BRONCH ---------- */
 const AW={
  car:{n:'Trachea',m:[200,80],d:'Cartilage rings in front, the flat membranous wall behind. The main carina sits at the bottom; the right main bronchus is wider, shorter and more vertical.'},

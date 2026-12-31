@@ -3,7 +3,7 @@
 Read this whole file before you change anything. Then follow "How to Make a Change Safely" step by step.
 
 **Owner:** Kevon Hatamian, DO. Critical care attending and fellowship program director. He gives final physician sign-off on all clinical content.
-**Last updated:** 2026-12-31 by Claude (sign-off recorded; this handoff created)
+**Last updated:** 2026-12-31 by Claude (Presenter View built by Gemini, reviewed by Claude; not yet on website)
 
 ---
 
@@ -41,8 +41,9 @@ Routing is by URL hash. Labs (`const views` in the script):
 | Hash | Lab | Contents |
 |---|---|---|
 | `#home` | Home | Lab cards |
-| `#vent` | Vent Lab | Live ventilator simulator (VC, PC, PRVC / APV, PSV) with 9 guided cases: ARDS, Asthma, COPD, DKA, Peak Pressure Alarm, Obesity, Asynchrony, PC vs PRVC, Weaning (PSV). "Cases Start In" choice; **Lecture Mode** (presets, patient builder, live events, split screen, freeze, pen, loops, hide numbers, big text, full screen). |
+| `#vent` | Vent Lab | Live ventilator simulator (VC, PC, PRVC / APV, PSV) with 9 guided cases: ARDS, Asthma, COPD, DKA, Peak Pressure Alarm, Obesity, Asynchrony, PC vs PRVC, Weaning (PSV). "Cases Start In" choice; **Lecture Mode** (presets, patient builder, live events, split screen, freeze, pen, loops, hide numbers, big text, full screen, **Presenter View**). |
 | `#lecture-<preset>` | Vent Lab in Lecture Mode | Presets: normal, ards, asthma, copd, obese, edema, dka, wean |
+| `#present-<preset>` | Presenter View audience screen | Bedside view only (monitor, modes, settings, holds, blood gas). Opened by the Presenter View button; the lecturer's window becomes a console and sends changes over `BroadcastChannel('icu-present')` (fallback `localStorage` key `icuPresent.msg`). The audience window runs the simulator. New code uses the `pv` prefix. |
 | `#bronch` | Bronch Lab | 3D bronchoscope, segment navigator, EBUS station quiz (TNM 9th edition) |
 | `#airway` | Airway Lab | Laryngoscopy, anatomy drill, airway cases (DAS 2025 wording) |
 | `#echo` | Echo Lab | Simulated ultrasound from a 3D chest, views, wall motion, shock cases |
@@ -124,6 +125,10 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
 ### In Progress
 - (none)
 
+### 2026-12-31: Gemini (built) and Claude (reviewed) — artifact 1798723081-2bb0; branch `presenter-view`, not yet on main
+- Vent Lab Lecture Mode **Presenter View**: a projector window shows only the bedside view; the lecturer's window holds presets, patient builder, live events and tools, plus an Audience Screen Status card (connection, settings, pressures, blood gas, alarms, applied events), Reopen Audience Screen and End Presenter View. Full Screen button on the audience window.
+- Gemini worked from 9434327 on the PC (no GitHub push rights, so it handed over the file through ai-hub). Claude verified the file's SHA-256, read the full diff, and retested in Playwright: two-window sync (slider, event, split screen, loops, mode switch mirrored back, audience reload re-sync, End Presenter View), all labs with no page errors, no sideways scroll at 390 px. No clinical wording changed (status alarms reuse existing app wording), so no fact-check.
+
 ### 2026-12-31: Claude (artifact 1798719021-e76f; commit 67815a5)
 - Recorded Kevon's physician sign-off (31 Dec 2026) for the PSV mode, the Weaning (PSV) case, Lecture Mode, any-mode cases and the PRVC / APV limit explainer, in the Vent Lab footer and review logs. All labs now carry sign-off.
 - Created this handoff and `REVIEW_PROTOCOL.md`.
@@ -154,5 +159,6 @@ The full rules are in `REVIEW_PROTOCOL.md`. In short:
   - The pen drawing clears when Big Text is toggled.
   - Share links open a preset only; slider changes are not saved in the link.
   - Lecture presets are teaching values, checked for plausibility mostly by reasoning.
+  - Presenter View: reloading the audience window restores the patient and tools but resets the ventilator mode and knobs to the preset defaults.
   - The PSV physiology is simplified (effort adds to PS; very high PS gives very large breaths).
 - **Ideas Kevon has considered:** Android and iOS app versions that update together with the website.
